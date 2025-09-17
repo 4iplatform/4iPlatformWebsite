@@ -1,0 +1,260 @@
+/*
+  Global App CSS
+  ----------------------
+  Use this file for styles that should be applied to all components.
+  For example, "font-family" within the "body" selector is a CSS property
+  most apps will want applied to all components.
+
+  Any global CSS variables should also be applied here.
+*/
+
+/* @font-face {
+  font-family: "Rubik";
+  src: url("../../assets/fonts/Rubik-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rubik";
+  src: url("../../assets/fonts/Rubik-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rubik";
+  src: url("../../assets/fonts/Rubik-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rubik";
+  src: url("../../assets/fonts/Rubik-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rubik";
+  src: url("../../assets/fonts/Rubik-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+} */
+
+body {
+  margin: 0px;
+  padding: 0px;
+  overflow-x: hidden;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  /* font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; */
+}
+
+body.hide-overflow {
+  overflow-y: hidden;
+}
+
+.content-paragraph {
+  display: none;
+}
+
+/* @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap'); */
+
+:root {
+  --viewport-view: 100vw;
+  --test: calc(70px *100);
+  /* Colors: */
+  --unnamed-color-261942: #261942;
+  --unnamed-color-ffffff: #FFFFFF;
+  --unnamed-color-365d5c: #365D5C;
+  --unnamed-color-d54a0c: #D54A0C;
+  --unnamed-color-de7034: #de7034;
+  /* Font/text values */
+  font-size: 16px;
+  --unnamed-font-family-rubik: Rubik;
+  --unnamed-font-style-normal: normal;
+  --unnamed-font-weight-medium: 500;
+  --unnamed-font-size-120: 120px;
+  --unnamed-character-spacing-0: 0px;
+  --unnamed-line-spacing-127: 127px;
+  /* --articles-title-font-size: 64px; */
+  /* --articles-subtitle-font-size: 36px; */
+  /* --articles-title-font-size: 3.3vw; */
+  --articles-title-font-size: 2.7vw;
+  /* --articles-subtitle-font-size: 1.8vw; */
+  --articles-subtitle-font-size: 1.3vw;
+  /* --large-title-font-size: 5.7vw; */
+ 
+  --large-title-font-size: 4.9vw;
+  /* --text-font-size: 31px; */
+  /* --text-font-size: 1.6vw; */
+  --text-font-size: 1.2vw;
+  /* margin values*/
+  --screen-height: 1070px;
+  /* --screen-height: calc(100vw *0.55); */
+  --screen-height: calc(100vw *0.45);
+  /* --banner-height: 1070px; */
+  --banner-height: calc(100vw *0.55);
+  --modal-element-height: 600px;
+  /* --modal-element-height : 935px; */
+  /* --document-sides-margin: 147px; */
+  /* --document-sides-margin: 7.8vw; */
+  --document-sides-margin: 10vw;
+  /* --column-gap: 30px; */
+  --column-gap: 1.5vw;
+  /* SCROLL MARGIN TOP = HEADER HEIGHT*/
+  --scroll-margin-top: 150px;
+
+  /* OEEASY*/
+  --larger-title-font-size: 5.7vw;
+  --text-font-size-2: 1.5vw;
+  --text-font-size-oeeasy: 1.2vw;
+  --larger-text-font-size: 1.7vw;
+  --larger-article-font-size: 4.1vw;
+}
+
+/* Character Styles */
+
+.unnamed-character-style-1 {
+  font-family: var(--unnamed-font-family-rubik);
+  font-style: var(--unnamed-font-style-normal);
+  font-weight: var(--unnamed-font-weight-medium);
+  font-size: var(--unnamed-font-size-120);
+  line-height: var(--unnamed-line-spacing-127);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+}
+
+* {
+  scroll-margin-top: var(--scroll-margin-top)
+}
+
+h1 {
+  font-size: 102px;
+}
+
+h1, h2, h3, h4, h5, p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.button {
+  cursor: pointer;
+}
+
+a.button {
+  text-decoration: none !important;
+}
+
+.uppercase-text {
+  text-transform: uppercase;
+}
+
+.info h5 {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-de7034);
+  text-align: left;
+}
+
+.info h4 {
+  font: var(--unnamed-font-style-normal) normal 900 var(--articles-title-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: left;
+  margin-bottom: .5em;
+}
+
+.switch h4, .switch p {
+  color: #1D1043 !important;
+}
+
+.info p {
+  font: var(--unnamed-font-style-normal) normal 300 var(--text-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: left;
+}
+
+/* MOBILE DEVICES*/
+
+@media all and (max-width:767px) {
+  :root {
+    --articles-title-font-size: 24px;
+    /* --articles-title-font-size: 6.1vw; */
+    /* --articles-subtitle-font-size: 14px; */
+    --articles-subtitle-font-size: 3.5vw;
+    /* --articles-subtitle-font-size: 3.5vw; */
+    --text-font-size: 16px;
+    --banner-height: calc(100vw *0.55);
+    --screen-height: 511px;
+    /* --banner-height: 217px; */
+    /* --large-title-font-size: 32px !important; */
+    --large-title-font-size: 8.2vw !important;
+    /* --document-sides-margin: 2.5rem; */
+    /* --document-sides-margin: 40px; */
+    --document-sides-margin: 10.2vw;
+    --scroll-margin-top: 0;
+
+    --larger-title-font-size: 8vw;
+  }
+}
+
+/* TABLET */
+
+@media all and (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    /* --text-font-size: 16px; */
+    --text-font-size: 2vw;
+    --large-title-font-size: 53px;
+    /* --articles-subtitle-font-size: 20px; */
+    --articles-subtitle-font-size: 2.6vw;
+    /* --articles-title-font-size: 40px; */
+    /* --articles-title-font-size: 5.2vw; */
+    --articles-title-font-size: 4.5vw;
+    /* --banner-height: 428px; */
+    --banner-height: calc(100vw *0.55);
+    --screen-height: 430px;
+    /* --document-sides-margin: 80px; */
+    --document-sides-margin: 10.4vw;
+    --column-gap: 16px;
+    --scroll-margin-top: 0;
+  }
+}
+
+/*  DESKTOP MEDIUM */
+
+@media screen and (min-width:1024px) and (max-width: 1280px) {
+  :root {
+    font-size: 14px;
+    --column-gap: 1.9vw;
+    /* --articles-subtitle-font-size: 2.2vw; */
+    --articles-subtitle-font-size: 1.4vw;
+    /* --articles-title-font-size: 4.1vw; */
+    /* --text-font-size: 1.7vw; */
+    --text-font-size: 1.5vw;
+    /* --screen-height: 616px; */
+    --screen-height: calc(100vw *0.4);
+    --document-sides-margin: 9.7vw;
+    --document-sides-margin: 14.6vw;
+    --banner-height: 616px;
+    --scroll-margin-top: 120px;
+    /* NO */
+    /* 
+      --large-title-font-size: 6.8vw;
+          --articles-title-font-size: 3.5vw;
+    */
+  }
+}

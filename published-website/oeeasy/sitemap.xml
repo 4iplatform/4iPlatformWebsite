@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://4iplatform.com/oeeasy/</loc>
+        <xhtml:link rel="alternate" hreflang="es" href="https://4iplatform.com/es/oeeasy/" />
+        <xhtml:link rel="alternate" hreflang="pt" href="https://4iplatform.com/pt/oeeasy/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://4iplatform.com/oeeasy/" />
+    </url>
+    <url>
+        <loc>https://4iplatform.com/oeeasy/case-study/</loc>
+        <xhtml:link rel="alternate" hreflang="es" href="https://4iplatform.com/es/oeeasy/case-study/" />
+        <xhtml:link rel="alternate" hreflang="pt" href="https://4iplatform.com/pt/oeeasy/case-study/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://4iplatform.com/oeeasy/case-study/" />
+    </url>
+    <url>
+        <loc>https://4iplatform.com/oeeasy/how-it-works/</loc>
+        <xhtml:link rel="alternate" hreflang="es" href="https://4iplatform.com/es/oeeasy/how-it-works/" />
+        <xhtml:link rel="alternate" hreflang="pt" href="https://4iplatform.com/pt/oeeasy/how-it-works/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://4iplatform.com/oeeasy/how-it-works/" />
+    </url>
+</urlset>

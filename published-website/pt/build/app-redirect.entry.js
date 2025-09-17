@@ -1,0 +1,1 @@
+import{r,h as t}from"./index-5664f9b7.js";const s=class{constructor(t){r(this,t),this.redLang="en"}render(){return t("stencil-router-redirect",{url:`/${this.redLang}/`})}};s.style=":host{display:block}";export{s as app_redirect}

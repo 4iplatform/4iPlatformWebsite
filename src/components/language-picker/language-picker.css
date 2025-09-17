@@ -1,0 +1,91 @@
+.language-picker {
+  display: block;
+  position: fixed;
+  right: 5vw;
+  bottom: 5px;
+  z-index: 9999;
+  text-align: left;
+  display: flex;
+  width: auto;
+  /* font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik); */
+  font: var(--unnamed-font-style-normal) normal 300 var(--text-font-size) var(--unnamed-font-family-rubik);
+}
+
+.language-picker .current-language {
+  cursor: pointer;
+  line-height: 1 !important;
+  display: inline-block;
+  margin: 2px 0px;
+  vertical-align: middle;
+  padding: 0 10px;
+  color : #596172;
+}
+.language-picker .pt::before, .language-picker .es::before, .language-picker .en::before{
+  background-size: auto 20px !important;
+    border-radius: 0px !important;
+    width: 30px !important;
+    height: 20px !important;
+    content: "";
+    vertical-align: middle;
+    margin-right: 10px;
+    display: inline-block;
+    overflow: hidden;
+}
+.language-picker .pt:before {
+  background-image: url(/assets/flags/pt.svg);
+  background-position: unset !important;
+  content: "";
+  width: 27px !important;
+}
+.language-picker .es:before {
+  background-image: url(/assets/flags/es.svg);
+  background-position: unset !important;
+  content: "";
+  width: 27px !important;
+}
+.language-picker .en:before {
+  background-image: url(/assets/flags/en.png);
+  background-position: unset !important;
+  content: "";
+  width: 27px !important;
+}
+
+.language-picker ul {
+  padding: 0px;
+  z-index: 1010;
+  list-style: none;
+  margin: 0;
+}
+
+.language-picker li {
+  line-height: 1 !important;
+  display: inline-block;
+  margin: 2px 0px;
+  vertical-align: middle;
+}
+
+.language-picker a {
+  padding: 0 10px;
+  outline: none;
+  text-decoration: none;
+  float: none !important;
+  white-space: nowrap;
+  font-weight: normal;
+  cursor: pointer;
+  color: black;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+@media all and (max-width:767px) {
+  .language-picker{
+    justify-content: flex-end;
+    width: 100%;
+  }
+  .language-picker a,.language-picker .current-language {
+    padding: 0 7px;
+  }
+}

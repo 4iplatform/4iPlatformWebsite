@@ -1,0 +1,65 @@
+@import url('../../global/app.css');
+:host {
+  display: block;
+}
+
+.our-partners-container {
+  /* height: var(--modal-element-height); */
+  background: var(--unnamed-color-ffffff) 0% 0% no-repeat padding-box;
+  border: 3px solid var(--unnamed-color-d54a0c);
+  border-radius: 68px;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-evenly;
+  margin: 0 var(--document-sides-margin);
+  column-gap: var(--column-gap);
+  padding: 1rem 5rem;
+  min-width: 60vw;
+}
+
+.reseller-location {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.8vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-d54a0c);
+  text-align: left;
+}
+
+.reseller-name, .partner-name {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.6vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-365d5c);
+  text-align: left;
+}
+
+.reseller-info, .partner-info {
+  font: var(--unnamed-font-style-normal) normal 300 1.6vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-365d5c);
+  text-align: left;
+  margin-bottom: 1.6vw;
+}
+
+@media all and (max-width:767px) {
+  .our-partners-container {
+    border: none;
+    margin: 0;
+    flex-flow: column;
+  }
+  .our-partners-container div, .our-partners-container h5, .our-partners-container h4{
+    text-align: center;
+  }
+  .reseller-location,.reseller-name,.reseller-info,.partner-name,.partner-info{
+    font-size: 4.1vw;
+  }
+  .resellers-title, .partners-title{
+    margin-top: 4.1vw;
+  }
+}
+
+@media all and (min-width: 768px) and (max-width: 1023px) {
+  .our-partners-container {
+    border-radius: 0;
+    border: 0;
+    height: 100vw;
+  }
+}

@@ -1,0 +1,82 @@
+@import url('../../global/app.css');
+:host {
+  display: block;
+}
+
+.trio-container {
+  width: 100%;
+  min-height: var(--screen-height);
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  /* padding-top: 6em; */
+}
+.trio-titles{
+  margin: 0 var(--document-sides-margin);
+}
+.dot-pattern-bg {
+  background: transparent url('../../assets/Fondo-Pattern-Punteado.png') 0% 0% no-repeat padding-box;
+  background-size: cover;
+}
+
+.gray-pattern-bg {
+  background: transparent url('../../assets/Fondo-Pattern.jpg') 0% 0% no-repeat padding-box;
+  background-size: cover;
+}
+
+section.switch h4 {
+  color: var(--unnamed-color-d54a0c) !important;
+}
+
+.card-item-container {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-evenly;
+}
+
+.trio-container .info>h4, .trio-container .info>h5 {
+  text-align: center !important;
+}
+
+@media all and (max-width:767px) {
+  .trio-container {
+    padding: 0;
+  }
+  /* hover-card {
+    margin: auto 3rem;
+    flex: 1 1 90%;
+  } */
+  .gray-pattern-bg, .dot-pattern-bg {
+    background: transparent url('../../assets/UseCases-Testimonials.jpg') 0% 0% no-repeat padding-box;
+  }
+  .trio-container .info {
+    display: none;
+  }
+  .card-item-container {
+    min-height: var(--screen-height);
+    flex-flow: row wrap !important;
+    align-items: center;
+    padding: 1rem 0;
+    /* row-gap: var(--column-gap); */
+    /* height: inherit; */
+  }
+}
+
+@media all and (min-width: 768px) and (max-width: 1023px) {
+  .trio-container {
+    padding: 2rem 0;
+  }
+  .trio-container .info {
+    display: none;
+  }
+  .gray-pattern-bg, .dot-pattern-bg {
+    background: transparent url('../../assets/UseCases-Testimonials.jpg') 0% 0% no-repeat padding-box;
+  }
+  .card-item-container {
+    /* height: var(--screen-height); */
+    flex-flow: column;
+    align-items: center;
+    /* row-gap: var(--column-gap); */
+    /* height: inherit; */
+  }
+}

@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+.demo-button{
+  align-self: center;
+  padding: .7rem;
+  display: block;
+  background: var(--unnamed-color-de7034) 0% 0% no-repeat padding-box;
+  border-radius: 60px;
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.5vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+  text-align: center;
+  text-transform: uppercase;
+  width: 50vw;
+  margin: auto;
+  transition: all .3s ease-out;
+}
+.demo-button:hover{
+  background:  var(--unnamed-color-261942) 0% 0% no-repeat padding-box;
+  cursor: pointer;
+}
+@media all and (max-width:767px) {
+  .demo-button{
+    font-size: 12px;
+    padding: .5em 2em;
+  }
+}
+
+@media all and (min-width: 768px) and (max-width: 1023px) {
+.demo-button {
+    font-size: 16px;
+  }
+}
+
+
+@media all and (max-width: 1280px) and (min-width:1024px) {
+ .demo-button {
+    font-size: 1.9vw;
+  }
+}

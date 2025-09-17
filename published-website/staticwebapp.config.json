@@ -1,0 +1,12 @@
+{
+    "routes": [
+        {
+            "route": "/blog",
+            "redirect": "https://blog.4iplatform.com"
+        },
+        {
+            "route": "/support",
+            "redirect": "https://support.4iplatform.com"
+        }
+    ]
+}

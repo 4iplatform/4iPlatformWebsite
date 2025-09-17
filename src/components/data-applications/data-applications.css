@@ -1,0 +1,521 @@
+@import url('../../global/app.css');
+:host {
+  display: block;
+}
+/* .span-test{
+  position:absolute; 
+  width:100%;
+  height:100%;
+  top:0;
+  left: 0;
+
+  z-index: 1;
+  background-image: url('../../assets/empty.gif');
+  cursor: pointer;
+} */
+#oeeasy-application, #elt-application, #spc-application, #cenergy-application {
+  scroll-margin-top: var(--scroll-margin-top)
+}
+
+#apps-section {
+  min-height: var(--screen-height);
+  background: #F9F9F9 0% 0% no-repeat padding-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.apps-section-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-column-gap: var(--column-gap);
+  grid-template-rows: auto auto;
+  grid-row-gap: var(--column-gap);
+  margin: 1.5rem var(--document-sides-margin);
+}
+
+.apps-buttons {
+  display: flex;
+}
+
+.apps-buttons.flex-end {
+  align-self: flex-end;
+}
+
+.small-screen-button {
+  display: none;
+}
+
+.app-oee-screen {
+  /* max-height: 300px; */
+  max-width: 100%;
+}
+
+.app-general {
+  background: #DE6319 0% 0% no-repeat padding-box;
+  border-radius: 34px;
+  padding: 2rem;
+}
+
+.general-app-logo {
+  max-height: 80px;
+  max-width: 100%;
+  height: auto;
+}
+
+.app-info-text {
+  font: var(--unnamed-font-style-normal) normal 300 1.4vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+}
+
+.blue-app-button {
+  background: #261942 0% 0% no-repeat padding-box;
+  box-shadow: 6px 0px 16px #0000007A;
+  border-radius: 49px;
+  transition: all .3s ease-out;
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.7vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+  display: block;
+  padding: .7rem 2rem;
+  margin: .7rem .5rem 0 0;
+  cursor: pointer;
+}
+
+.app-general-container {
+  display: flex;
+  flex-flow: row wrap;
+  height: 100%;
+}
+
+.app-oeeasy {
+  grid-column: 1/13;
+  display: flex;
+  flex-flow: row nowrap;
+}
+
+.oee-app-custom-div {
+  flex: 1 0 40%;
+}
+
+.oee-app-custom-div-2 {
+  flex: 0 0 50%;
+  display: flex;
+  flex-flow: column;
+  align-items: start;
+  justify-content: space-evenly;
+}
+
+.app-cenergy {
+  grid-column: 1/5;
+}
+
+.app-elt {
+  grid-column: 5/9;
+}
+
+.app-spc {
+  grid-column: 9/13;
+}
+
+.application-title-img {
+  /* max-height: 164px; */
+  max-height: 95px;
+}
+
+#oeeasy-application, #elt-application, #cenergy-application, #spc-application {
+  min-height: var(--screen-height);
+  display: flex;
+}
+
+#elt-application, #cenergy-application {
+  /* min-height: var(--screen-height); */
+  background: #F9F9F9 0% 0% no-repeat padding-box;
+}
+
+.application-container-left-text {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  grid-column-gap: var(--column-gap);
+  grid-row-gap: 15px;
+  margin: auto var(--document-sides-margin);
+  /* grid-template-areas: "z title title title title title title title title title title title title" "z subtitle subtitle subtitle subtitle subtitle subtitle subtitle img img img img img" "z icon1 text1 text1 text1 text1 text1 text1 img img img img img" "z icon2 text2 text2 text2 text2 text2 text2 img img img img img" "z icon3 text3 text3 text3 text3 text3 text3 img img img img img" "z a button button button button shop b b oeeb oeeb oeeb c"; */
+  grid-template-areas: 
+  "z title title title title title title title title title title title title" 
+  "z subtitle subtitle subtitle subtitle subtitle subtitle subtitle img img img img img" 
+  "z text1 text1 text1 text1 text1 text1 text1 img img img img img" 
+  "z a button button button button shop b b oeeb oeeb oeeb c";
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.application-container-right-text {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  grid-column-gap: var(--column-gap);
+  grid-row-gap: 15px;
+  margin: auto var(--document-sides-margin);
+  /* grid-template-areas: "z a a a a a a title title title title title title" "z img img img img img b subtitle subtitle subtitle subtitle subtitle subtitle" "z img img img img img icon1 text1 text1 text1 text1 text1 text1" "z img img img img img icon2 text2 text2 text2 text2 text2 text2" "z img img img img img icon3 text3 text3 text3 text3 text3 text3" "z c c c c c c button button button button shop f"; */
+  grid-template-areas: 
+  "z a a a a a title title title title title title title" 
+  "z img img img img img subtitle subtitle subtitle subtitle subtitle subtitle subtitle" 
+  "z img img img img img text1 text1 text1 text1 text1 text1 text1" 
+  /* "z img img img img img icon2 text2 text2 text2 text2 text2 text2" 
+  "z img img img img img icon3 text3 text3 text3 text3 text3 text3"  */
+  "z c c c c c x button button button button shop f";
+  grid-template-rows: auto auto 1fr auto;
+}
+.grid-icon{
+  margin: 0 var(--column-gap);
+}
+.solution-description{
+  display: flex;
+}
+.solution-description{
+  margin-bottom: 1.9vw;
+}
+.application-title-description{
+  margin:0 calc(3vw + var(--column-gap) + var(--column-gap)) 1.5vw;
+}
+.solution-description-container{
+  grid-area: text1;
+
+}
+.grid-title{
+  margin:auto calc(3vw + var(--column-gap) + var(--column-gap));
+}
+/* .application-container-right-text.new-layout {
+  grid-template-areas: "z a a a a a title title title title title title" 
+  "z img img img img img subtitle subtitle subtitle subtitle subtitle subtitle" 
+  "z img img img img img text1 text1 text1 text1 text1 text1" 
+  "z img img img img img text2 text2 text2 text2 text2 text2" 
+  "z img img img img img text3 text3 text3 text3 text3 text3" 
+  "z c c c c c button button button button shop f";
+}
+.application-container-right-text.new-layout .grid-icon{
+  margin-right: 15px;
+}
+.application-container-right-text.new-layout{
+  grid-template-areas: "z a a a a a  title title title title title title" 
+  "z img img img img img subtitle subtitle subtitle subtitle subtitle subtitle" 
+  "z img img img img img text1 text1 text1 text1 text1 text1" 
+  "z img img img img img text1 text1 text1 text1 text1 text1" 
+  "z img img img img img text1 text1 text1 text1 text1 text1" 
+  "z c c c c c  button button button button shop f";
+} */
+.description-container{ 
+  display: flex;
+  margin-bottom: 30px;}
+.grid-title {
+  grid-area: title;
+}
+
+.icon1 {
+  grid-area: icon1;
+}
+
+.icon2 {
+  grid-area: icon2;
+}
+
+.icon3 {
+  grid-area: icon3;
+}
+
+.application-image {
+  width: 100%;
+  grid-area: img;
+}
+
+.application-title-description {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-de7034);
+}
+
+.application-text-description {
+  font: var(--unnamed-font-style-normal) normal 300 var(--text-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+}
+
+.brochure-button {
+  grid-area: button;
+  align-self: center;
+  padding: .7rem;
+  display: block;
+  background: var(--unnamed-color-de7034) 0% 0% no-repeat padding-box;
+  border-radius: 60px;
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.5vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+  text-align: center;
+}
+
+.demo-button{
+  align-self: center;
+  padding: .7rem;
+  display: block;
+  background: var(--unnamed-color-de7034) 0% 0% no-repeat padding-box;
+  border-radius: 60px;
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.5vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+  text-align: center;
+  text-transform: uppercase;
+  width: 50vw;
+  margin: auto;
+  transition: all .3s ease-out;
+}
+.demo-button:hover{
+  background:  var(--unnamed-color-261942) 0% 0% no-repeat padding-box;
+  cursor: pointer;
+
+}
+
+.flyer-download {
+  margin: 0 .5em;
+  height: 1.5vw;
+}
+
+.brochure-button>span, .brochure-button>img {
+  vertical-align: middle;
+}
+
+.shop-app-button {
+  grid-area: shop;
+}
+
+.shop-app-button path, .shop-app-button rect {
+  transition: all .3s ease-out;
+}
+
+.shop-app-button:hover path, .shop-app-button:hover rect {
+  fill: #DD580E;
+}
+
+.small-screen-title, .small-screen-app-image {
+  display: none;
+}
+
+.data-app-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.grid-icon {
+  width: 3vw;
+  height: 3vw;
+  /* margin: 0 0 auto auto; */
+}
+
+@media all and (max-width:767px) {
+  #oeeasy-application, #elt-application, #cenergy-application, #spc-application {
+    background: var(--unnamed-color-ffffff);
+    box-shadow: 0 3px 6px #00000029;
+    margin-bottom: 1rem;
+  }
+  .brochure-button , .demo-button{
+    font-size: 12px;
+    padding: .5em 2em;
+  }
+  .flyer-download {
+    height: 12px;
+  }
+  .shop-app-button {
+    height: 44px;
+    width: 44px;
+  }
+  .application-title-description {
+    font-size: 16px !important;
+    width: 100%;
+  }
+  .grid-icon, #apps-section, .grid-title, .application-image {
+    display: none;
+  }
+  .small-screen-title, .small-screen-app-image {
+    display: block;
+  }
+  .small-screen-app-image {
+    display: block;
+    align-self: center;
+    width: auto;
+    max-width: 100%;
+  }
+  .small-screen-title h4 {
+    font: var(--unnamed-font-style-normal) normal 900 25px var(--unnamed-font-family-rubik);
+    color: var(--unnamed-color-261942);
+  }
+  .small-screen-title h5 {
+    font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 14px var(--unnamed-font-family-rubik);
+    color: var(--unnamed-color-de7034);
+  }
+  .application-container-left-text, .application-container-right-text {
+    display: flex;
+    flex-flow: row wrap;
+    margin: var(--document-sides-margin);
+    row-gap: 0;
+  }
+  .application-container-left-text>*, .application-container-right-text>*{
+    margin: 0 0 .7rem 0;
+  }
+  .solution-description, .application-title-description{
+    margin-bottom: 15px;
+  }
+}
+
+@media all and (min-width: 768px) and (max-width: 1023px) {
+  .apps-section-container {
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-areas: "oeeasy oeeasy oeeasy oeeasy elt elt elt elt""cenergy cenergy cenergy cenergy spc spc spc spc";
+  }
+  .app-oeeasy {
+    grid-area: oeeasy;
+  }
+  .app-elt {
+    grid-area: elt;
+  }
+  .app-cenergy {
+    grid-area: cenergy;
+  }
+  .app-spc {
+    grid-area: spc;
+  }
+  .oee-app-custom-div {
+    display: none;
+  }
+  .app-info-text {
+    font-size: 16px;
+    margin: 0.5rem 0;
+  }
+  .apps-go-to-website {
+    display: none;
+  }
+  .app-oeeasy {
+    display: block;
+  }
+  .learn-more-button {
+    display: none;
+  }
+  .small-screen-button {
+    display: block;
+  }
+  .blue-app-button {
+    font-size: 16px;
+  }
+  .general-app-logo {
+    max-height: 65px;
+  }
+  .application-title-img {
+    max-height: 68px;
+  }.application-title-description{
+    font-size: 2vw !important;
+  }
+  .application-container-left-text, .application-container-right-text, .apps-section-container {
+    margin: 1.5rem var(--document-sides-margin);
+  }
+  .application-container-left-text, .application-container-right-text {
+    grid-template-columns: 30px repeat(11, 1fr);
+    row-gap: var(--column-gap);
+    /* grid-template-areas: "title title title title title title title title title title title title" "subtitle subtitle subtitle subtitle subtitle subtitle img img img img img img " "icon1 text1 text1 text1 text1 text1 img img img img img img" "icon2 text2 text2 text2 text2 text2 img img img img img img" "icon3 text3 text3 text3 text3 text3 img img img img img img" "c c c c c c button button button button shop f"; */
+    grid-template-areas: 
+    "title title title title title title title title title title title title" 
+    "subtitle subtitle subtitle subtitle subtitle subtitle img img img img img img " 
+    "text1 text1 text1 text1 text1 text1 img img img img img img" 
+    "c c c c c c button button button button shop f";
+  }
+  .grid-icon{
+    margin-left: 0;
+  }
+  .application-title-description,.grid-title{
+    margin-left: 0px;
+    margin-right: 0px;
+  }
+  .brochure-button,.demo-button {
+    font-size: 16px;
+  }
+  .flyer-download {
+    height: 16px;
+  }
+}
+
+/*  DESKTOP MEDIUM */
+
+@media all and (max-width: 1280px) and (min-width:1024px) {
+  .app-general-container {
+    justify-content: center;
+  }
+  .apps-section-container {
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-areas: "oeeasy oeeasy oeeasy oeeasy oeeasy elt elt elt elt elt" "cenergy cenergy cenergy cenergy cenergy spc spc spc spc spc";
+  }
+  .app-oeeasy {
+    grid-area: oeeasy;
+    display: block;
+    padding: 0 !important;
+  }
+  .oee-app-custom-div-2 {
+    height: 100%;
+    padding: 0 2rem;
+    align-items: center;
+  }
+  .app-general {
+    min-height: 260px;
+  }
+  .oee-app-custom-div, .apps-go-to-website, .learn-more-button {
+    display: none;
+  }
+  .app-elt {
+    grid-area: elt;
+  }
+  .app-cenergy {
+    grid-area: cenergy;
+  }
+  .app-spc {
+    grid-area: spc;
+  }
+  .app-info-text {
+    font-size: 1.5vw;
+  }
+  .general-app-logo {
+    max-height: 70px;
+  }
+  .blue-app-button {
+    padding: .5rem 2rem;
+    font-size: 1.5vw;
+  }
+  .small-screen-button {
+    display: block;
+    align-self: flex-end;
+  }
+  .application-container-left-text {
+    grid-template-columns: repeat(10, 1fr);
+    grid-row-gap: var(--column-gap);
+    /* grid-column-gap: var(--column-gap);
+    margin: auto var(--document-sides-margin); */
+    grid-template-areas: "title title title title title title title title title title  " "subtitle subtitle subtitle subtitle subtitle img img img img img" "icon1 text1 text1 text1 text1 img img img img img" "icon2 text2 text2 text2 text2 img img img img img" "icon3 text3 text3 text3 text3 img img img img img" "shop button button button button b b oeeb oeeb oeeb ";
+  }
+  .application-container-right-text {
+    grid-template-columns: repeat(10, 1fr);
+    grid-row-gap: var(--column-gap);
+    /* grid-column-gap: var(--column-gap);
+  margin: auto var(--document-sides-margin); */
+    grid-template-areas: "a a a a a title title title title title" "img img img img img subtitle subtitle subtitle subtitle subtitle" "img img img img img icon1 text1 text1 text1 text1 " "img img img img img icon2 text2 text2 text2 text2" "img img img img img icon3 text3 text3 text3 text3 " "c c c c c button button button button shop";
+  }
+  .application-title-img {
+    max-height: 98px;
+  }
+  .grid-icon {
+    width: 3.4vw;
+    height: auto;
+  }
+  .application-title-description, .brochure-button,.demo-button {
+    font-size: 1.9vw;
+  }
+  .flyer-download {
+    height: 1.9vw;
+  }
+  /* .application-text-description {
+    margin-left: -2.5vw;
+  } */
+}

@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4i Platform</title>
+    <script>
+        /**
+ * Determine the mobile operating system.
+ * This function returns one of 'iOS', 'Android', 'Windows Phone', or 'unknown'.
+ *
+ * @returns {String}
+ */
+        function getMobileOperatingSystem() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+            // Windows Phone must come first because its UA also contains "Android"
+            if (/windows phone/i.test(userAgent)) {
+                return "Windows";
+            }
+
+            if (/android/i.test(userAgent)) {
+                return "Android";
+            }
+
+            // iOS detection from: http://stackoverflow.com/a/9039885/177710
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                return "iOS";
+            }
+
+            return "unknown";
+        }
+
+        let deviceOS = getMobileOperatingSystem();
+
+        if (deviceOS == "Android") {
+            window.location = "https://play.google.com/store/apps/details?id=com.iot4iToolbox"
+        } else if (deviceOS == "iOS") {
+            window.location = "https://apps.apple.com/gh/app/4i-toolbox/id1528199917#?platform=iphone"
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Rubik'sans-serif;
+        }
+
+        body {
+            margin: 0px;
+            padding: 0px;
+            overflow-x: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        body.hide-overflow {
+            overflow-y: hidden;
+        }
+
+
+        :root {
+            --viewport-view: 100vw;
+            --test: calc(70px *100);
+            /* Colors: */
+            --unnamed-color-261942: #261942;
+            --unnamed-color-ffffff: #FFFFFF;
+            --unnamed-color-365d5c: #365D5C;
+            --unnamed-color-d54a0c: #D54A0C;
+            /* Font/text values */
+            font-size: 16px;
+            --unnamed-font-family-rubik: Rubik;
+            --unnamed-font-style-normal: normal;
+            --unnamed-font-weight-medium: 500;
+            --unnamed-font-size-120: 120px;
+            --unnamed-character-spacing-0: 0px;
+            --unnamed-line-spacing-127: 127px;
+            --articles-title-font-size: 2.7vw;
+            --articles-subtitle-font-size: 1.3vw;
+            --large-title-font-size: 4.9vw;
+            --text-font-size: 1.2vw;
+
+            --screen-height: 1070px;
+
+            --screen-height: calc(100vw *0.45);
+            /* --banner-height: 1070px; */
+            --banner-height: calc(100vw *0.55);
+            --modal-element-height: 600px;
+            --document-sides-margin: 10vw;
+            /* --column-gap: 30px; */
+            --column-gap: 1.5vw;
+            /* SCROLL MARGIN TOP = HEADER HEIGHT*/
+            --scroll-margin-top: 150px;
+        }
+
+        /* Character Styles */
+
+        .unnamed-character-style-1 {
+            font-family: var(--unnamed-font-family-rubik);
+            font-style: var(--unnamed-font-style-normal);
+            font-weight: var(--unnamed-font-weight-medium);
+            font-size: var(--unnamed-font-size-120);
+            line-height: var(--unnamed-line-spacing-127);
+            letter-spacing: var(--unnamed-character-spacing-0);
+            color: var(--unnamed-color-ffffff);
+        }
+
+        * {
+            scroll-margin-top: var(--scroll-margin-top)
+        }
+
+        h1 {
+            font-size: 102px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        p {
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .button {
+            cursor: pointer;
+        }
+
+        a.button {
+            text-decoration: none !important;
+        }
+
+        .uppercase-text {
+            text-transform: uppercase;
+        }
+
+
+        .info h5 {
+            font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+            letter-spacing: var(--unnamed-character-spacing-0);
+            color: var(--unnamed-color-d54a0c);
+            text-align: left;
+        }
+
+        .info h4 {
+            font: var(--unnamed-font-style-normal) normal 900 var(--articles-title-font-size) var(--unnamed-font-family-rubik);
+            letter-spacing: var(--unnamed-character-spacing-0);
+            color: var(--unnamed-color-365d5c);
+            text-align: left;
+            margin-bottom: .5em;
+        }
+
+        .switch h4,
+        .switch p {
+            color: #1D1043 !important;
+        }
+
+        .info p {
+            font: var(--unnamed-font-style-normal) normal 300 var(--text-font-size) var(--unnamed-font-family-rubik);
+            letter-spacing: var(--unnamed-character-spacing-0);
+            color: var(--unnamed-color-365d5c);
+            text-align: left;
+        }
+
+        /* MOBILE DEVICES*/
+
+        @media all and (max-width:767px) {
+            :root {
+                --articles-title-font-size: 24px;
+                --articles-subtitle-font-size: 3.5vw;
+                --text-font-size: 16px;
+                --banner-height: calc(100vw *0.55);
+                --screen-height: 511px;
+                --large-title-font-size: 8.2vw !important;
+                --document-sides-margin: 10.2vw;
+                --scroll-margin-top: 0;
+            }
+        }
+
+        /* TABLET */
+
+        @media all and (min-width: 768px) and (max-width: 1023px) {
+            :root {
+                --text-font-size: 2vw;
+                --large-title-font-size: 53px;
+                --articles-subtitle-font-size: 2.6vw;
+                --articles-title-font-size: 4.5vw;
+                --banner-height: calc(100vw *0.55);
+                --screen-height: 430px;
+                --document-sides-margin: 10.4vw;
+                --column-gap: 16px;
+                --scroll-margin-top: 0;
+            }
+        }
+
+        /*  DESKTOP MEDIUM */
+
+        @media screen and (min-width:1024px) and (max-width: 1280px) {
+            :root {
+                font-size: 14px;
+                --column-gap: 1.9vw;
+                --articles-subtitle-font-size: 1.4vw;
+                --text-font-size: 1.5vw;
+                --screen-height: calc(100vw *0.4);
+                --document-sides-margin: 9.7vw;
+                --document-sides-margin: 14.6vw;
+                --banner-height: 616px;
+                --scroll-margin-top: 120px;
+            }
+        }
+
+        .store-item {
+            display: none !important;
+        }
+
+        header {
+            top: 0px;
+            left: 0px;
+            /* width: 1920px; */
+            width: 100%;
+            /* height: 180px; */
+            background: #F6F5F5 0% 0% no-repeat padding-box;
+            opacity: 1;
+            z-index: 500;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--unnamed-color-365d5c)
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        .header-info {
+            top: 0px;
+            left: 0px;
+            /* width: 1920px; */
+            width: 100%;
+            height: 40px;
+            background: #EBEBEB 0% 0% no-repeat padding-box;
+            opacity: 1;
+            display: flex;
+            flex-flow: row nowrap;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .header-info-data img {
+            /* width: 102px;
+  height: 32px; */
+            width: 5vw;
+            height: auto;
+        }
+
+        .header-info-data {
+            font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 0.9vw var(--unnamed-font-family-rubik);
+            letter-spacing: var(--unnamed-character-spacing-0);
+            color: var(--unnamed-color-365d5c);
+            text-align: center;
+            opacity: 1;
+            margin: 0 0 0 1em;
+        }
+
+        .header-info a:last-child {
+            margin-right: var(--document-sides-margin);
+        }
+
+        .change-language {
+            margin-right: var(--document-sides-margin);
+            cursor: pointer;
+        }
+
+        .header-menu {
+            top: 0px;
+            left: 0px;
+            /* width: 1920px; */
+            width: 100%;
+            height: 110px;
+            background: #F6F5F5 0% 0% no-repeat padding-box;
+            opacity: 1;
+            display: flex;
+            flex-flow: row nowrap;
+            align-items: center;
+        }
+
+        .header-menu img.menu-logo {
+            align-self: flex-start;
+            /* width: 20vw; */
+            width: 15vw;
+            max-width: 384px;
+            height: auto;
+            max-height: 100%;
+            margin-left: var(--document-sides-margin);
+        }
+
+        /* !!! */
+
+        ul {
+            /* display: flex; */
+            /* flex-direction: column; */
+            align-items: start;
+            list-style-type: none;
+        }
+
+        ul li {
+            /* padding: 6px 0; */
+            transition: 0.5s;
+        }
+
+        ul li div,
+        ul li a {
+            position: relative;
+            display: block;
+            text-decoration: none;
+            /* text-transform: uppercase; */
+            /* font-family: "Lato"; */
+            /* font-size: 2rem;; */
+            /* color: #ecf0f1; */
+            /* padding: 4px 0; */
+        }
+
+        ul>li.menu-item div::after,
+        ul>li.menu-item>stencil-route-link>a::after {
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 2px;
+            top: 100%;
+            left: 0;
+            background: var(--unnamed-color-d54a0c);
+            transition: transform 0.5s;
+            transform: scaleX(0);
+            transform-origin: right;
+        }
+
+        .menu-item:hover>div::after,
+        .menu-item:hover a::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* end !!! */
+
+        ul {
+            padding: 0;
+        }
+
+        ul.flex-ul {
+            display: flex;
+            /* font: var(--unnamed-font-style-normal) normal bold 22px var(--unnamed-font-family-rubik); */
+            font: var(--unnamed-font-style-normal) normal bold 1.1vw var(--unnamed-font-family-rubik);
+            letter-spacing: var(--unnamed-character-spacing-0);
+            color: var(--unnamed-color-365d5c);
+            text-align: center;
+            opacity: 1;
+            margin: 0 var(--document-sides-margin) 0 auto;
+            height: 100%;
+            align-items: center;
+        }
+
+        .menu-icon {
+            background: transparent url('../../../assets/icons/SVG/Icono-ArrowDown.svg') 0% 100% no-repeat padding-box;
+            width: .9vw;
+            height: .9vw;
+            display: inline-block;
+        }
+
+        ul.flex-ul>li {
+            padding: 1em 0 1em 1em;
+            height: 27px;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        .menu-item {
+            transition: all 0.3s ease-out;
+            cursor: pointer;
+        }
+
+        .sub-menu-item:hover,
+        .menu-item:hover {
+            color: var(--unnamed-color-d54a0c);
+            cursor: pointer;
+        }
+
+        .products:hover .products-list {
+            /* display: block; */
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .products-list {
+            /* display: none; */
+            position: absolute;
+            /* font: var(--unnamed-font-style-normal) normal bold 20px var(--unnamed-font-family-rubik); */
+            font: var(--unnamed-font-style-normal) normal bold 1vw var(--unnamed-font-family-rubik);
+            letter-spacing: var(--unnamed-character-spacing-0);
+            color: var(--unnamed-color-365d5c);
+            text-align: left;
+            /* text-transform: lowercase; */
+            /* opacity: 1; */
+            opacity: 0;
+            visibility: hidden;
+            background: #F6F5F5 0% 0% no-repeat padding-box;
+            transition: all .3s ease-out;
+            margin-top: 2px;
+        }
+
+        .products-list li {
+            padding: .2em;
+            border-top: solid .5px #00000030;
+        }
+
+        .small-screen-menu {
+            margin: 0;
+            visibility: hidden;
+            opacity: 0;
+            height: 0;
+            transition: all .3s ease-out;
+        }
+
+        .small-screen-menu.visible {
+            visibility: visible;
+            opacity: 1;
+            height: inherit;
+            height: 430px;
+        }
+
+        .flex-menu-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .flex-menu-item a {
+            flex: 1 1 50%
+        }
+
+        .flex-menu-item img {
+            height: 40px;
+            width: auto;
+        }
+
+        .small-screen-menu li,
+        .small-screen-menu a,
+        .small-screen-menu stencil-router-link,
+        .small-screen-menu>div {
+            display: block;
+            font: var(--unnamed-font-style-normal) normal bold 22px var(--unnamed-font-family-rubik);
+            letter-spacing: var(--unnamed-character-spacing-0);
+            color: var(--unnamed-color-365d5c);
+            padding: .3rem;
+            border-top: #70707024 solid 1px;
+            padding-left: var(--document-sides-margin)
+        }
+
+        li.sub-menu-item-2 {
+            padding-left: calc(var(--document-sides-margin) * 2);
+        }
+
+        .whatsapp-icon-container {
+            z-index: 1000;
+            position: fixed;
+            /* right: 0; */
+            right: 5vw;
+            /* bottom: 0; */
+            bottom: 40px;
+        }
+
+        .whatsapp-icon-container img {
+            width: 60px;
+            height: 60px;
+            -webkit-filter: drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.54));
+            filter: drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.54));
+        }
+
+        .menu-btn-img {
+            height: 18px;
+        }
+
+        .menu-logo-cont {
+            display: flex;
+            grid-column: 2/3;
+            grid-row: 1/2;
+        }
+
+        .alt-lang {
+            position: absolute;
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        .alt-lang.visible {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @media all and (max-width:767px) {.badges-div{
+            flex-flow: column;
+        } 
+        .ios{
+            margin: 6% !important;width: 88% !important;
+        }
+            .header-menu {
+                display: grid;
+                grid-template-columns: 38px auto;
+                width: auto;
+                margin: 0 var(--document-sides-margin);
+            }
+
+            .header-info {
+                justify-content: center;
+            }
+
+            .menu-btn {
+                grid-column: 1/2;
+                grid-row: 1/2;
+                display: block;
+                padding: .5rem;
+            }
+
+            .header {
+                height: auto;
+            }
+
+            .header-info-data.oeeasy-img,
+            .header-info-data.support {
+                display: none;
+            }
+
+            ul.flex-ul {
+                display: none;
+            }
+
+            .header-menu img.menu-logo {
+                /* height: 60px; */
+                /* width: 258px; */
+                width: 66vw;
+                max-width: 258px;
+                height: auto;
+            }
+
+            .header-info-data {
+                font-size: 14px;
+            }
+
+            .menu-logo-cont {
+                margin: auto;
+            }
+
+            .menu-logo {
+                margin-left: 0 !important;
+            }
+
+            .change-language {
+                margin-right: 0 !important;
+            }
+
+            .whatsapp-icon-container {
+                bottom: 65px;
+            }
+
+            .whatsapp-icon-container img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media all and (min-width: 768px) and (max-width: 1023px) {
+            .header {
+                height: auto;
+            }
+
+            .header-info {
+                justify-content: center;
+            }
+
+            .header-info-data {
+                font-size: 12px;
+            }
+
+            .header-info-data.oeeasy-img {
+                display: none;
+            }
+
+            .header-menu {
+                display: grid;
+                grid-template-columns: 38px auto;
+                width: auto;
+                margin: 0 var(--document-sides-margin);
+            }
+
+            .header-menu img.menu-logo {
+                width: 38vw;
+            }
+
+            ul.flex-ul {
+                display: none;
+            }
+
+            .menu-btn {
+                grid-column: 1/2;
+                grid-row: 1/2;
+                display: block;
+                padding: .5rem;
+            }
+
+            .menu-logo-cont {
+                margin: auto;
+            }
+
+            .menu-logo {
+                margin-left: 0 !important;
+            }
+
+            .change-language {
+                margin-right: 0 !important;
+            }
+
+            .whatsapp-icon-container {
+                right: 3vw;
+                bottom: 20px;
+            }
+        }
+
+        @media all and (min-width: 1024px) {
+            .header {
+                position: sticky;
+            }
+        }
+
+        @media all and (max-width: 1280px) and (min-width:1024px) {
+            header {
+                /* height: 150px; */
+                height: auto;
+            }
+
+            .header-info {
+                /* height: 40px; */
+                height: 30px;
+            }
+
+            .header-info-data img {
+                /* width: auto;
+    height: 27px; */
+                width: 6.5vw;
+                height: auto;
+            }
+
+            .header-info-data {
+                /* font-size: 15px; */
+                font-size: 1vw;
+            }
+
+            .header-menu {
+                /* height: 110px; */
+                height: 90px;
+            }
+
+            .header-menu img.menu-logo {
+                width: 231px;
+                height: 54px;
+                margin-left: var(--document-sides-margin);
+            }
+
+            ul.flex-ul,
+            .products-list {
+                font-size: 15px;
+            }
+
+            .whatsapp-icon-container {
+                bottom: 10px;
+            }
+        }
+
+        .store-badge {
+            width: 200px;
+            height: auto;
+        }
+
+        .store-badge img {
+            width: inherit;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body style="background-color: #F9F9F9;">
+    <header class="header" id="header">
+        <div class="header-info"><a href="https://oeeasy.com" target="_blank" class="header-info-data oeeasy-img"><img
+                    src="../../assets/Logos/oee_logo-curvasFull.svg" alt="OEEasy" width="93" height="30"></a><a
+                href="mailto:sales@4iplatform.com" class="header-info-data">sales@4iplatform.com</a><a
+                class="header-info-data">+1 412 257 1505</a><a href="https://support.4iplatform.com"
+                class="header-info-data support">Support</a></div>
+        <div class="header-menu">
+            <stencil-route-link class="menu-logo-cont hydrated">
+                <a class="link-active" href="/"><img class="menu-logo" src="../../assets/Header-Marca.png"
+                        alt="Industrial ioT Provider" width="288" height="66"></a>
+            </stencil-route-link>
+            <!-- <div class="menu-btn"><img class="menu-btn-img" src="../../assets/icons/SVG/Icono-Hamburguesa.svg" width="25"
+                    height="18"></div> -->
+            <ul class="flex-ul">
+                <li class="menu-item">
+                    <stencil-route-link class="hydrated">
+                        <a class="link-active" href="/">HOME</a>
+                    </stencil-route-link>
+                </li>
+                <li class="menu-item products">
+                    <div>PRODUCTS</div>
+                    <ul class="products-list">
+                        <li class="sub-menu-item">
+                            <stencil-route-link class="hydrated">
+                                <a class="" href="/data-collection">Data Collection</a>
+                            </stencil-route-link>
+                        </li>
+                        <li class="sub-menu-item">
+                            <stencil-route-link class="hydrated">
+                                <a class="" href="/data-processing">Data Processing</a>
+                            </stencil-route-link>
+                        </li>
+                        <li class="sub-menu-item">
+                            <stencil-route-link class="hydrated">
+                                <a class="" href="/data-applications">Data Applications</a>
+                            </stencil-route-link>
+                        </li>
+                        <li class="sub-menu-item">
+                            <stencil-route-link class="hydrated">
+                                <a class="" href="/tools">4i Tools</a>
+                            </stencil-route-link>
+                        </li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <stencil-route-link class="hydrated">
+                        <a class="" href="/use-cases">USE CASES</a>
+                    </stencil-route-link>
+                </li>
+                <li class="menu-item">
+                    <div><a href="/blog/">NEWS</a></div>
+                </li>
+                <li class="menu-item store-item">
+                    <div><a href="/store/">SHOP</a></div>
+                </li>
+                <li class="menu-item">
+                    <stencil-route-link class="hydrated">
+                        <a class="" href="/contact-us">CONTACT</a>
+                    </stencil-route-link>
+                </li>
+            </ul>
+        </div>
+        <div class="small-screen-menu" id="small-screen-menu">
+            <stencil-route-link class="menu-item-2 hydrated">
+                <a class="link-active" href="/">HOME</a>
+            </stencil-route-link>
+            <div class="menu-item-2 products-2">PRODUCTS<stencil-route-link class="sub-menu-item-2 hydrated">
+                    <a class="" href="/data-collection">Data Collection</a>
+                </stencil-route-link>
+                <stencil-route-link class="sub-menu-item-2 hydrated">
+                    <a class="" href="/data-processing">Data Processing</a>
+                </stencil-route-link>
+                <stencil-route-link class="sub-menu-item-2 hydrated">
+                    <a class="" href="/data-applications">Data Applications</a>
+                </stencil-route-link>
+                <stencil-route-link class="sub-menu-item-2 hydrated">
+                    <a class="" href="/tools">4i Tools</a>
+                </stencil-route-link>
+            </div>
+            <stencil-route-link class="menu-item-2 hydrated">
+                <a class="" href="/use-cases">USE CASES</a>
+            </stencil-route-link><a class="menu-item-2" href="/blog/">NEWS</a><a class="menu-item-2 store-item"
+                href="/store/">SHOP</a>
+            <stencil-route-link class="menu-item-2 hydrated">
+                <a class="" href="/contact-us">CONTACT</a>
+            </stencil-route-link><span class="menu-item-2">
+                <div class="flex-menu-item"><a href="https://support.4iplatform.com">Support</a> <a
+                        href="https://oeeasy.com" target="_blank" class="header-info-data"><img loading="lazy"
+                            src="../../assets/Marca-Oeeasy-s.png" alt="OEEasy" width="126" height="40"></a></div>
+            </span>
+        </div>
+    </header>
+
+        <div style="margin-top: 3rem;
+    " class="info">
+            <h5 style="text-align: center;">Download our app</h5>
+            <h4 style="text-align: center;">4i Toolbox</h4>
+        </div>
+        <div class="badges-div" style="    display: flex;
+    justify-content: center;
+    align-items: center;">
+            <a class="store-badge"
+                href="https://apps.apple.com/us/app/4i-toolbox/id1528199917?itsct=apps_box_badge&amp;itscg=30200"
+                style="display: inline-block; overflow: hidden; border-radius: 13px;"><img
+                    src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1599609600&h=7599e58eff13f0a607c43e9d7f80e245"
+                    alt="Download on the App Store" width="250" height="83" class="ios" style="    margin: 8%;
+                width: 80%;
+                max-width: 100%;
+                height: auto;"></a>
+            <a class="store-badge"
+                href='https://play.google.com/store/apps/details?id=com.iot4iToolbox&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'><img
+                    alt='Get it on Google Play'
+                    src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png'
+                    width="250" height="90" /></a>
+        </div>
+  
+</body>
+
+</html>

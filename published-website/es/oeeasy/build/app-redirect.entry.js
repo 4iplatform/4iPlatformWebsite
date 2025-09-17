@@ -1,0 +1,1 @@
+import{r,h as t}from"./index-bfa2d4ce.js";const e=class{constructor(t){r(this,t),this.redLang="en"}render(){return t("stencil-router-redirect",{url:`/${this.redLang}/`})}};e.style=":host{display:block}";export{e as app_redirect}

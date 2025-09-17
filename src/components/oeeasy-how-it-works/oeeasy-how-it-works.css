@@ -1,0 +1,623 @@
+:host {
+  display: block;
+}
+.in-down {
+  -webkit-animation-name: fadeInDown;
+  -moz-animation-name: fadeInDown;
+  -o-animation-name: fadeInDown;
+  animation-name: fadeInDown;
+  -webkit-animation-fill-mode: both;
+  -moz-animation-fill-mode: both;
+  -o-animation-fill-mode: both;
+  animation-fill-mode: both;
+  -webkit-animation-duration: 1s;
+  -moz-animation-duration: 1s;
+  -o-animation-duration: 1s;
+  animation-duration: 1s;
+}
+@-webkit-keyframes fadeInDown {
+  from {
+      opacity: 0;
+      -webkit-transform: translatey(-10px);
+      -moz-transform: translatey(-10px);
+      -o-transform: translatey(-10px);
+      transform: translatey(-10px);
+  }
+  to {
+      opacity: 1;
+      -webkit-transform: translatey(0);
+      -moz-transform: translatey(0);
+      -o-transform: translatey(0);
+      transform: translatey(0);
+  }
+}
+
+@-moz-keyframes fadeInDown {
+  from {
+      opacity: 0;
+      -webkit-transform: translatey(-10px);
+      -moz-transform: translatey(-10px);
+      -o-transform: translatey(-10px);
+      transform: translatey(-10px);
+  }
+  to {
+      opacity: 1;
+      -webkit-transform: translatey(0);
+      -moz-transform: translatey(0);
+      -o-transform: translatey(0);
+      transform: translatey(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+      opacity: 0;
+      -webkit-transform: translatey(-10px);
+      -moz-transform: translatey(-10px);
+      -o-transform: translatey(-10px);
+      transform: translatey(-10px);
+  }
+  to {
+      opacity: 1;
+      -webkit-transform: translatey(0);
+      -moz-transform: translatey(0);
+      -o-transform: translatey(0);
+      transform: translatey(0);
+  }
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  transition: all ease-out 0.3s;
+}
+
+.how-it-works-banner {
+  width: 100%;
+  height: var(--banner-height);
+  background: #FFFFFF 0% 0% no-repeat padding-box;
+  background-image: url('../../../assets/HOWITWORKS-Banner.webp'), url('../../../assets/HOWITWORKS-Banner.jpg');
+  background-origin: padding-box;
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
+  background-size: cover;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1.how-it-works-title {
+  text-align: center;
+  font: var(--unnamed-font-style-normal) normal bold var(--larger-title-font-size) var(--unnamed-font-family-rubik) !important;
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+  /* text-align: center; */
+  /* background: transparent url('./../../../assets/icons/SVG/TextBackground2copia.svg') 0% 45% repeat-x padding-box;
+  background-size: contain;
+  padding: 0 0 0 calc(100vw * 0.02); */
+  background: #261942 0% 0% no-repeat padding-box;
+  padding: 0 calc(100vw * 0.03);
+  clip-path: polygon(2% 4%, 99% 4%, 97% 94%, 0% 94%);
+}
+
+.section-title {
+  font: var(--unnamed-font-style-normal) normal 900 var(--articles-title-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+}
+.section-title.white {
+  color: #ffffff;
+}
+
+.section-subtitle {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+}
+
+.section-subtitle.white {
+  color: #ffffff;
+}
+
+.section-subtitle.orange {
+  color: var(--unnamed-color-d54a0c);
+}
+
+.oeeasy-steps {
+  padding: 3rem 0;
+  min-height: var(--screen-height);
+  background: linear-gradient(rgba(255, 255, 255, .4), rgba(255, 255, 255, .4)), url(../../../assets/Fondo-Punteado-Crop.png) 0% 0% repeat padding-box;
+  background-size: 40px;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.oeeasy-steps h3 {
+  font-size: 1.9vw;
+}
+
+.step-icon {
+  width: 10vw;
+  height: auto;
+}
+
+.steps>div {
+  width: 22vw;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.steps h3 {
+  font: var(--unnamed-font-style-normal) normal bold 1.9vw var(--unnamed-font-family-rubik);
+  color: var(--unnamed-color-261942);
+  text-align: center;
+}
+
+.steps p, .now-on-stores {
+  font: var(--unnamed-font-style-normal) normal 300 1.5vw var(--unnamed-font-family-rubik);
+  color: var(--unnamed-color-261942);
+  text-align: center;
+}
+
+.step-one {
+  order: 1;
+  margin: auto 0 auto auto;
+}
+
+.step-three {
+  order: 2;
+  margin: auto auto auto 0;
+}
+
+.middle-item {
+  order: 3;
+  flex: 1 1 100%;
+}
+
+.timeline {
+  width: 100%;
+  height: auto;
+}
+
+.steps-title {
+  order: 4;
+}
+
+.step-two {
+  order: 5
+}
+
+.step-four {
+  order: 6;
+}
+
+.top-step {
+  /* flex: 1 1 50%; */
+  flex: 0 0 32%;
+}
+
+.bottom-step {
+  flex: 0 0 31%;
+}
+
+.in-real-time, .cross-platform {
+  min-height: var(--banner-height);
+}
+
+.download-oeeasy {
+  min-height: var(--screen-height);
+}
+
+.in-real-time {
+  background: transparent url('../../../assets/Fondo-NaranjaVioleta.png') center bottom no-repeat padding-box;
+}
+
+.in-real-time, .cross-platform, .download-oeeasy {
+  background-size: cover;
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.oee-charts-picture, .crossplatform-picture {
+  margin-left: -27vw;
+}
+
+.crossplatform-picture img {
+  max-width: 70vw;
+  height: auto;
+}
+
+.oee-charts, .cross-platform-absolute {
+  position: absolute;
+  right: 17vw;
+}
+.cross-platform-absolute{
+  width: 22vw;
+  margin-top: -13%;
+}
+.cross-platform-absolute h4{
+  font: var(--unnamed-font-style-normal) normal 900 var(--articles-title-font-size) var(--unnamed-font-family-rubik);
+  color: var(--unnamed-color-d54a0c);
+}
+.software-displayed-on-computer {
+  max-width: 57.6vw;
+}
+.cross-platform-absolute p, .cross-platform-md{
+  font: var(--unnamed-font-style-normal) normal 300 var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  color: var(--unnamed-color-261942);
+}
+.cross-platform-md{
+  display: none;
+}
+.oee-charts-title {
+  text-transform: uppercase;
+  font: var(--unnamed-font-style-normal) normal 900 var(--articles-title-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: left;
+}
+
+.cross-platform, .download-oeeasy {
+  background: #FFFFFF 0% 0% repeat padding-box;
+  background-image: url(../../../assets/Pattern.webp), url(../../../assets/Pattern.jpg);
+  background-origin: padding-box;
+  background-repeat: repeat;
+  background-position: 0% 0%;
+  background-size: contain;
+}
+
+.how-it-works-button, .about-oeeasy-button {
+  background: #261942 0% 0% no-repeat padding-box;
+  box-shadow: 6px 0px 16px #0000007A;
+  border-radius: 49px;
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.4vw var(--unnamed-font-family-rubik);
+  color: var(--unnamed-color-ffffff);
+  text-align: center;
+  padding: 0.5rem 1.7rem;
+}
+
+.how-it-works-button:hover, .about-oeeasy-button:hover {
+  background: #de7034 0% 0% no-repeat padding-box;
+}
+
+.about-oeeasy-button {
+  width: 75%;
+}
+
+.download-columns {
+  display: flex;
+  margin: 3rem auto;
+}
+
+
+.mobile-row {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+}
+
+.image-cell img {
+  width: 2.4vw;
+  height: auto;
+  order: 1;
+  margin: .5rem .5rem .5rem 0;
+}
+
+.text-cell {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.9vw var(--unnamed-font-family-rubik);
+  color: #ffffff;
+  text-align: center;
+  order: 2;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.download-oeeasy {
+  display: flex;
+  flex-flow: row;
+}
+
+.download-oeeasy-qrcode {
+  width: 100%;
+  height: auto;
+}
+
+.oeeasy-app-store-icon {
+  width: 12.2vw;;
+  height: auto;
+}
+
+.download-button {
+  width: 100%;
+  height: auto;
+}
+
+.download-app-text-container {
+  flex: 0 0 45%;
+}
+
+.oeeasy-span {
+  font: var(--unnamed-font-style-normal) normal bold 2.1vw var(--unnamed-font-family-rubik);
+  color: var(--unnamed-color-261942);
+  text-align: center;
+}
+
+.download-oeeasy-text {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.5vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: center;
+}
+
+.download-column-one {
+  width: 19vw;
+}
+
+.download-column-two {
+  width: 16.4vw;
+  display: flex;
+  flex-flow: column;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.steps-title-div {
+  align-items: start !important;
+  margin: auto 0 0 auto;
+  width: 15vw;
+}
+
+.oeeasy-phone {
+  width: 36vw;
+  height: auto;
+}
+
+.oeeasy-app-store-icon-container {
+  display: flex;
+  align-items: center;
+}
+
+.now-on-stores, .sm-only,.now-on-stores-2 {
+  display: none;
+  font: var(--unnamed-font-style-normal) normal 300 1.8vw var(--unnamed-font-family-rubik);
+}
+
+@media all and(min-width: 1280px) {}
+
+@media all and (min-width: 768px) and (max-width: 1280px) {
+  .in-real-time, .cross-platform{
+    padding: 1rem 0;
+  }
+  .how-it-works-button, .about-oeeasy-button{
+    font-size: 2vw;
+    margin: 1rem 0;
+  }
+  .text-cell {
+    font-size: 2.3vw;
+  }
+  .software-displayed-on-computer {
+    max-width: 66vw;
+  }
+  .oee-charts-picture {
+    margin-left: -30vw;
+  }
+  .oee-charts {
+    right: 5vw;
+  }
+  .cross-platform-absolute{
+    position: initial;
+  }
+  .cross-platform-absolute{
+    display: none;
+  }
+.cross-platform-md{
+  display: block;
+  font-size: 1.9vw;
+  text-align: center;
+  margin:0 auto;
+  max-width: 60vw;
+}
+  .crossplatform-picture {
+    margin-left: 0;
+  }
+  .bottom-step {
+    flex: 0 0 31%;
+  }
+  .steps>div {
+    width: 23vw;
+  }
+  .download-app-text-container{
+    flex: 0 0 51%;
+  }
+  .store-buttons-container{
+    margin: .5rem 0;
+    width: 16.4vw;
+  }
+  .now-on-stores-2{
+    display: block;
+    margin-left: 2rem;
+  }
+  .download-columns {
+    margin: 1rem auto;
+  }
+  .download-column-one,.download-oeeasy-text{
+    display: none;
+  }
+  .download-column-two{
+    margin: 0;
+    width: auto;
+  }
+  section.in-real-time h4, section.in-real-time h5,
+  section.cross-platform h4, section.cross-platform h5{
+    text-align: center;
+  }
+}
+
+@media all and (max-width: 767px) {
+  h1.how-it-works-title{
+    font-size: 6.8vw !important;
+  }
+  .sm-only{
+    display: block;
+  }
+  .shadow-sm {
+    -webkit-box-shadow: 0px 6px 6px 0px #00000029;
+    box-shadow: 0px 6px 6px 0px #00000029;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: 6.1vw;
+  }
+  .section-subtitle {
+    color: var(--unnamed-color-d54a0c) !important;
+  }
+  .oeeasy-steps, .in-real-time, .cross-platform, .download-oeeasy {
+    background-image: none;
+  }
+  .oeeasy-steps, .in-real-time, .cross-platform, .download-oeeasy {
+    padding: 1.4rem var(--document-sides-margin);
+  }
+  .oeeasy-steps,.cross-platform,.in-real-time  {
+    align-items: flex-start;
+    /* margin: auto var(--document-sides-margin); */
+    justify-content: space-between;
+  }
+  picture,.oee-charts{
+    align-self: center;
+  }
+  .steps-title-div {
+    width: 100% !important;
+  }
+  .steps {
+    margin: 0;
+  }
+  .steps:not(.steps-title) {
+    flex: 0 0 48%;
+  }
+  .steps>div {
+    width: 100%;
+    align-items: flex-start;
+  }
+  .step-icon {
+    width: 25vw;
+    margin-top: 1rem;
+  }
+  .steps h3 {
+    margin: .5rem 0;
+    font-size: 3.8vw;
+    text-align: left;
+  }
+  .steps p, .now-on-stores {
+    font-size: 3.5vw;
+    text-align: left;
+  }
+  .middle-item {
+    display: none;
+  }
+  .steps-title, .oee-charts-picture, .crossplatform-picture {
+    order: 1;
+    flex: 1 1 100%;
+  }
+  .step-one, .section-subtitle.rearrange {
+    order: 2;
+  }
+  .step-two, .section-title.rearrange {
+    order: 3;
+  }
+  .step-three, .oee-charts, .cross-platform-absolute {
+    order: 4;
+  }
+
+  .step-four, .how-it-works-button {
+    order: 5;
+  }
+  .cross-platform-absolute{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .cross-platform-absolute > div{
+    flex: 0 0 49%;
+    color: var(--unnamed-color-261942) !important;
+  }
+  .cross-platform-absolute h4{
+    font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 4.1vw var(--unnamed-font-family-rubik);
+  }
+  .cross-platform > .top{
+    margin-top: .5rem;
+  }
+  .cross-platform > .bottom{
+    margin-bottom: .5rem;
+  }
+
+  .cross-platform-absolute b{
+    font-weight: 300;
+  }
+
+  .oee-charts-picture, .crossplatform-picture {
+    margin-left: 0;
+  }
+  .text-cell {
+    color: #DD580E;
+    font-size: 4.1vw;
+  }
+  .mobile-only {
+    display: block;
+  }
+  .oee-charts, .cross-platform-absolute {
+    margin-top: auto;
+    position: initial;
+  }
+  .oee-charts-title {
+    display: none;
+  }
+  .image-cell img {
+    width: 6.6vw;
+    margin: .5rem;
+  }
+  .mobile-table {
+    display: table;
+  }
+  .mobile-row {
+    display: table-row;
+  }
+  .mobile-cell {
+    display: table-cell;
+    height: inherit;
+    vertical-align: middle;
+  }
+  .download-app-text-container {
+    flex: 1 1 auto;
+  }
+  .now-on-stores {
+    display: block;
+  }
+  .download-oeeasy-picture, .download-column-one, .oeeasy-app-store-icon-container, .download-oeeasy-text {
+    display: none;
+  }
+  .download-column-two {
+    width: 38vw;
+    margin: 0;
+  }
+  .how-it-works-button, .about-oeeasy-button {
+    font-size: 3.5vw;
+    box-shadow: none;
+    background-color: #de7034;
+  }
+  .download-oeeasy{
+    min-height: unset;
+  }
+  .download-columns{
+    margin: 1rem auto;
+  }
+
+}

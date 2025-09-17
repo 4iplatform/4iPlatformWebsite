@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /downloads/TermsAndConditions.pdf
+Disallow: /blog/category/machine-learning/
+Disallow: */login.html
+Sitemap: https://4iplatform.com/sitemap.xml
+Sitemap: https://4iplatform.com/blog/sitemap_index.xml
+Sitemap: https://4iplatform.com/oeeasy/sitemap.xml
+Sitemap: https://4iplatform.com/es/oeeasy/sitemap.xml
+Sitemap: https://4iplatform.com/pt/oeeasy/sitemap.xml

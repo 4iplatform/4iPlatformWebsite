@@ -1,0 +1,380 @@
+@import url('../../global/app.css');
+:host {
+  display: block;
+}
+
+#contact-banner {
+  /* height: var(--banner-height); */
+  height: calc(100vh - var(--scroll-margin-top));
+  background: #F9F9F9 0% 0% no-repeat padding-box;
+  background-image:url('../../assets/ContactUs-Banner.webp'), url('../../assets/ContactUs-Banner.jpg');
+  background-origin: padding-box;
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
+  background-size: cover;
+  color: var(--unnamed-color-ffffff);
+  background-size: cover;
+}
+
+#contact-banner h1 {
+  font: var(--unnamed-font-style-normal) normal bold var(--large-title-font-size) var(--unnamed-font-family-rubik);
+}
+
+#contact-banner p {
+  font: var(--unnamed-font-style-normal) normal 300 1.8vw var(--unnamed-font-family-rubik);
+}
+
+.contact-banner-container {
+  margin: 0 var(--document-sides-margin);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  height: 100%;
+}
+
+.contact-banner-text {
+  grid-column: 6/13;
+  align-self: center;
+}
+
+#contact-us-info {
+  min-height: var(--screen-height);
+  background: #F9F9F9 0% 0% no-repeat padding-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.contact-us-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-column-gap: var(--column-gap);
+  margin: 1.5em var(--document-sides-margin);
+  width: 100%;
+}
+
+.contact-map-container {
+  grid-column: 1/8;
+}
+
+.contact-map-container iframe {
+  width: 100%;
+}
+
+.contact-information {
+  grid-column: 9/13;
+}
+
+.contact-information h4 {
+  font: var(--unnamed-font-style-normal) normal 900 var(--articles-title-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+}
+
+.contact-information h5 {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-de7034);
+}
+
+.contact-information p {
+  font: var(--unnamed-font-style-normal) normal 300 var(--text-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+}
+
+.contact-information p, .partners-button{
+  margin-top: 1.7rem;
+}
+
+.partners-button {
+  /* font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 26px var(--unnamed-font-family-rubik); */
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.3vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+  text-align: center;
+  background: #DD580E 0% 0% no-repeat padding-box;
+  box-shadow: 6px 0px 16px #0000007A;
+  border-radius: 49px;
+  width: 60%;
+  padding: 1rem 0;
+  transition: all .3s ease-out;
+  /* margin-top: 1rem; */
+  cursor: pointer;
+}
+
+.contact-form-button {
+  /* font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 26px var(--unnamed-font-family-rubik); */
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.3vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+  text-align: center;
+  background: var(--unnamed-color-261942) 0% 0% no-repeat padding-box;
+  box-shadow: 6px 0px 16px #0000007A;
+  border-radius: 49px;
+  width: 60%;
+  padding: 1rem 0;
+  transition: all .3s ease-out;
+  /* margin-top: 1rem; */
+  cursor: pointer;
+  margin: .8rem 0;
+}
+.contact-form-button:hover{
+  background: #DD580E 0% 0% no-repeat padding-box;
+}
+
+.partners-button:hover {
+  background: var(--unnamed-color-365d5c) 0% 0% no-repeat padding-box;
+}
+
+#contact-form {
+  min-height: var(--screen-height);
+  /* background: transparent url('https://blog.4iplatform.com/assets/Fondo-Punteado.png') 0% 0% no-repeat padding-box; */
+  background: linear-gradient(rgba(255, 255, 255, .4), rgba(255, 255, 255, .4)), url('../../assets/Fondo-Punteado-Crop.png') 0% 0% repeat padding-box;
+  background-size: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.contact-form-container {
+  height: 784px;
+  background: var(--unnamed-color-261942) 0% 0% no-repeat padding-box;
+  border-radius: 54px;
+  box-shadow: 8px 11px 22px #00000052;
+  border: 1px solid #727272;
+  display: grid;
+  column-gap: var(--column-gap);
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto 1fr;
+  margin: 0 var(--document-sides-margin);
+  padding: 5rem 0 0 0;
+}
+
+.contact-form-logo {
+  grid-column: 2/4;
+}
+
+.contact-form-logo img {
+  width: 100%;
+}
+
+.contact-form-title {
+  grid-column: 4/12;
+  font: var(--unnamed-font-style-normal) normal bold 56px var(--unnamed-font-family-rubik);
+  color: var(--unnamed-color-de7034);
+  text-align: left;
+  letter-spacing: -0.34px;
+  text-transform: uppercase;
+}
+
+.contact-form {
+  grid-column: 2/12;
+  display: grid;
+  grid-template-areas: "mail subject" "name  message" "company message" "submit submit";
+  grid-gap: 20px;
+  padding: 5rem 0;
+}
+
+label {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 29px var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  text-align: left;
+  text-transform: uppercase;
+  color: #EAE9EB;
+}
+
+textarea:focus, input:focus {
+  outline: none;
+}
+
+input[type="text"], input[type="email"], textarea {
+  /* width: 90%; */
+  width: 100%;
+  background: #EAE9EB 0% 0% no-repeat padding-box;
+  border-radius: 22px;
+  border: none;
+  font-size: 29px;
+}
+textarea{
+  height: 170px;
+}
+inputinput[type="text"], input[type="email"] {
+  height: 67px;
+}
+
+/* MOBILE DEVICES*/
+
+@media all and (max-width:767px) {
+  #contact-banner {
+    height: var(--banner-height);
+    background-image:url('../../assets/ContactUs-Banner768.webp'), url('../../assets/ContactUs-Banner768.jpg');
+  }
+  #contact-banner p {
+    display: none;
+  }
+  #contact-banner h1 {
+    font-size: 24px !important;
+  }
+  .contact-banner-text {
+    grid-column: 6/13;
+  }
+  .contact-us-container {
+    display: flex;
+    flex-flow: row wrap;
+    margin: 0;
+  }
+  .contact-map-container {
+    order: 2;
+    flex: 1 1 auto;
+  }
+  .contact-information {
+    order: 1;
+    flex: 1 1 auto;
+    margin: 1rem  var(--document-sides-margin);
+    display: flex;
+    flex-flow: column;
+  }
+  .contact-information p,.contact-information>div{
+    margin-top: 1rem;
+  }
+  .contact-information h5 {
+    order: 1;
+  }
+  .contact-information h4 {
+    order: 2;
+  }
+  .contact-information p {
+    order: 3;
+  }
+  .contact-information>div {
+    order: 4;
+  }
+  .partners-button , .contact-form-button{
+    font-size: 12px;
+    padding: .3rem;
+  }
+  .contact-form-button{
+    width: auto;
+  }
+}
+
+/* TABLET */
+
+@media all and (min-width: 768px) and (max-width: 1023px) {
+  #contact-banner {
+    height: var(--banner-height);  
+    background-image:url('../../assets/ContactUs-Banner1024.webp'), url('../../assets/ContactUs-Banner1024.jpg');
+  }
+  .contact-banner-container, .contact-us-container {
+    grid-template-columns: repeat(8, 1fr);
+    grid-column-gap: var(--column-gap);
+  }
+  .contact-banner-text {
+    grid-column: 4/9;
+  }
+  #contact-banner p {
+    font-size: 2.6vw;
+  }
+  .contact-map-container {
+    grid-column: 1/6;
+    height: 275px;
+  }
+  .contact-map-container iframe {
+    height: 275px;
+  }
+  .contact-information {
+    grid-column: 6/9;
+    display: flex;
+    flex-flow: column;
+  }
+  .contact-information p, .contact-information>div {
+    margin: auto 0;
+  }
+  .partners-button, .contact-form-button {
+    font-size: 1.5vw;
+
+    width: 100%;
+    padding: .5rem 0;
+  }
+  .partners-button{
+    margin: 0;
+  }
+}
+
+/*  DESKTOP MEDIUM */
+
+@media all and (max-width: 1280px) and (min-width:1024px) {
+  .partners-button, .contact-form-button{
+    width: auto;
+  }.contact-information> p , .contact-information> div{
+    margin-bottom: 1rem;
+  }
+}
+
+
+
+
+@-webkit-keyframes fadeInDown {
+  from {
+      opacity: 0;
+      -webkit-transform: translatey(-10px);
+      -moz-transform: translatey(-10px);
+      -o-transform: translatey(-10px);
+      transform: translatey(-10px);
+  }
+  to {
+      opacity: 1;
+      -webkit-transform: translatey(0);
+      -moz-transform: translatey(0);
+      -o-transform: translatey(0);
+      transform: translatey(0);
+  }
+}
+
+@-moz-keyframes fadeInDown {
+  from {
+      opacity: 0;
+      -webkit-transform: translatey(-10px);
+      -moz-transform: translatey(-10px);
+      -o-transform: translatey(-10px);
+      transform: translatey(-10px);
+  }
+  to {
+      opacity: 1;
+      -webkit-transform: translatey(0);
+      -moz-transform: translatey(0);
+      -o-transform: translatey(0);
+      transform: translatey(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+      opacity: 0;
+      -webkit-transform: translatey(-10px);
+      -moz-transform: translatey(-10px);
+      -o-transform: translatey(-10px);
+      transform: translatey(-10px);
+  }
+  to {
+      opacity: 1;
+      -webkit-transform: translatey(0);
+      -moz-transform: translatey(0);
+      -o-transform: translatey(0);
+      transform: translatey(0);
+  }
+}
+
+.in-down {
+  -webkit-animation-name: fadeInDown;
+  -moz-animation-name: fadeInDown;
+  -o-animation-name: fadeInDown;
+  animation-name: fadeInDown;
+  -webkit-animation-fill-mode: both;
+  -moz-animation-fill-mode: both;
+  -o-animation-fill-mode: both;
+  animation-fill-mode: both;
+  -webkit-animation-duration: 1s;
+  -moz-animation-duration: 1s;
+  -o-animation-duration: 1s;
+  animation-duration: 1s;
+}

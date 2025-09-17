@@ -1,0 +1,39 @@
+{
+  "name": "4iplatform",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Stencil App Starter",
+  "main": "dist/index.cjs.js",
+  "module": "./dist/index.js",
+  "collection": "./dist/collection/collection-manifest.json",
+  "types": "./dist/types/components.d.ts",
+  "scripts": {
+    "build": "stencil build",
+    "prerender": "stencil build --prerender",
+    "start": "stencil build --dev --watch --serve",
+    "test": "stencil test --spec --e2e",
+    "test.watch": "stencil test --spec --e2e --watchAll",
+    "generate": "stencil generate",
+    "customstart" : "stencil build --dev --watch --serve --config stencil.config.dynamic.ts",
+    "custombuild" : "stencil build --config stencil.config.dynamic.ts",
+    "build4ien" : "npm run clean -- --folder=/build && npm run custombuild -- --release",
+    "build4ies" : "npm run clean -- --folder=/es/build && npm run custombuild -- --release --lang=es && npm run clean -- --folder=/es/assets",
+    "build4ipt" : "npm run clean -- --folder=/pt/build && npm run custombuild -- --release --lang=pt && npm run clean -- --folder=/pt/assets",
+    "buildsite4i" : "npm run build4ien && npm run build4ies && npm run build4ipt && npm run build4ipt",
+    "buildoeeasyen" : "npm run clean -- --folder=/oeeasy/build && npm run custombuild -- --release --oeeasy && npm run clean -- --folder=/oeeasy/assets",
+    "buildoeeasyes" : "npm run clean -- --folder=/oeeasy/es/build && npm run custombuild -- --release --lang=es --oeeasy && npm run clean -- --folder=/es/oeeasy/assets",
+    "buildoeeasypt" : "npm run clean -- --folder=/oeeasy/pt/build && npm run custombuild -- --release --lang=pt --oeeasy && npm run clean -- --folder=/pt/oeeasy/assets",
+    "buildsiteoeeasy" : "npm run buildoeeasyen && npm run buildoeeasyes && npm run buildoeeasypt && npm run buildoeeasypt"
+    , "release" : "npm run buildsite4i && npm run buildsiteoeeasy && npm run copyfiles"
+    , "clean" : "node scripts/clean.js"
+    , "copyfiles" : "node scripts/copyfiles.js"
+  },
+  "devDependencies": {
+    "@stencil/core": "^2.0.0",
+    "@stencil/helmet": "^0.3.2",
+    "@stencil/router": "^1.0.1",
+    "@types/node": "^20.8.7",
+    "workbox-build": "^4.3.1"
+  },
+  "license": "MIT"
+}
