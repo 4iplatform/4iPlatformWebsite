@@ -60,6 +60,7 @@ ES SETTINGS
                     <stencil-route url={`/${this._lang}/tools`} component="tools-4i" componentProps={{ toolsLang: this._lang }} />
                     <stencil-route url={`/${this._lang}/use-cases`} component="use-cases" componentProps={{ casesLang: this._lang }} />
                     <stencil-route url={`/${this._lang}/contact-us`} component="contact-us" componentProps={{ contactLang: this._lang }} />
+                    {this._lang === "es" && <stencil-route url="/es/rigi" component="rigi-page" componentProps={{ rigiLang: this._lang }} />}
                   </Fragment>
                   :
                   <Fragment>

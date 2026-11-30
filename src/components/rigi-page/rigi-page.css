@@ -1,0 +1,455 @@
+@import url('../../global/app.css');
+:host {
+  display: block;
+}
+
+rigi-page h1, rigi-page h4, rigi-page h5, rigi-page p {
+  margin: 0;
+}
+
+/* BANNER: same layout and image as the contact page */
+
+#rigi-banner {
+  height: calc(100vh - var(--scroll-margin-top));
+  background: #F9F9F9 0% 0% no-repeat padding-box;
+  background-image: url('../../assets/ContactUs-Banner.webp'), url('../../assets/ContactUs-Banner.jpg');
+  background-origin: padding-box;
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
+  background-size: cover;
+  color: var(--unnamed-color-ffffff);
+}
+
+#rigi-banner h1 {
+  font: var(--unnamed-font-style-normal) normal bold var(--large-title-font-size) var(--unnamed-font-family-rubik);
+}
+
+#rigi-banner p {
+  font: var(--unnamed-font-style-normal) normal 300 1.8vw var(--unnamed-font-family-rubik);
+  margin-top: 1rem;
+}
+
+.rigi-banner-container {
+  margin: 0 var(--document-sides-margin);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  height: 100%;
+}
+
+.rigi-banner-text {
+  grid-column: 6/13;
+  align-self: center;
+}
+
+.rigi-banner-button {
+  display: flex;
+  margin-top: 1.7rem;
+}
+
+.rigi-banner-button a, a.rigi-button {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.3vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+  text-align: center;
+  text-decoration: none;
+  background: var(--unnamed-color-261942) 0% 0% no-repeat padding-box;
+  box-shadow: 6px 0px 16px #0000007A;
+  border-radius: 49px;
+  padding: 1rem 2.5rem;
+  transition: all .3s ease-out;
+  cursor: pointer;
+}
+
+.rigi-banner-button a:hover, a.rigi-button:hover {
+  background: #DD580E 0% 0% no-repeat padding-box;
+}
+
+a.rigi-button.orange {
+  background: var(--unnamed-color-de7034) 0% 0% no-repeat padding-box;
+}
+
+a.rigi-button.orange:hover {
+  background: var(--unnamed-color-261942) 0% 0% no-repeat padding-box;
+}
+
+/* SECTIONS */
+
+.rigi-section {
+  padding: 4vw 0;
+}
+
+.rigi-dotbg {
+  background: linear-gradient(rgba(255, 255, 255, .4), rgba(255, 255, 255, .4)), url(../../assets/Fondo-Punteado-Crop.png) 0% 0% repeat padding-box;
+  background-size: 40px;
+}
+
+.rigi-graybg {
+  background: #F9F9F9 0% 0% no-repeat padding-box;
+}
+
+.rigi-content {
+  margin: 0 var(--document-sides-margin);
+}
+
+.rigi-section h5 {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-de7034);
+  text-align: left;
+}
+
+.rigi-section h4 {
+  font: var(--unnamed-font-style-normal) normal 900 var(--articles-title-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: left;
+}
+
+.rigi-section p {
+  font: var(--unnamed-font-style-normal) normal 300 var(--text-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: left;
+}
+
+.rigi-text {
+  margin-top: 1.5rem;
+  max-width: 62vw;
+}
+
+.rigi-text p + p {
+  margin-top: 1rem;
+}
+
+/* STATS: same background as the figures band of the use-cases page */
+
+.rigi-statsbg {
+  background: #F9F9F9 0% 0% no-repeat padding-box;
+  background-image: url('../../assets/UseCases-Infografia.webp'), url('../../assets/UseCases-Infografia.jpg');
+  background-size: cover;
+}
+
+.rigi-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--column-gap);
+}
+
+.rigi-stat {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.4vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-ffffff);
+  text-align: center;
+}
+
+.rigi-stat img {
+  width: 7vw;
+  height: 7vw;
+  margin-bottom: 1rem;
+}
+
+/* SOLUTION CARDS */
+
+.rigi-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--column-gap) * 1.5);
+  margin-top: 2rem;
+}
+
+.rigi-card {
+  background: #F9F9F9 0% 0% no-repeat padding-box;
+  box-shadow: 6px 10px 27px #00000030;
+  border-radius: 30px;
+  padding: 1.5rem;
+}
+
+.rigi-card img {
+  width: 5vw;
+  height: 5vw;
+}
+
+.rigi-card.wide {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+}
+
+.rigi-card.wide img {
+  margin-right: 1.5rem;
+}
+
+.rigi-card-title, .rigi-column-title {
+  font: var(--unnamed-font-style-normal) normal 900 1.5vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-de7034);
+  margin: .7rem 0 .5rem;
+}
+
+/* TWO COLUMNS */
+
+.rigi-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(var(--column-gap) * 2);
+  margin-top: 2rem;
+}
+
+.rigi-column {
+  border-left: 6px solid var(--unnamed-color-de7034);
+  padding-left: 1.5rem;
+}
+
+.rigi-column-title {
+  margin-top: 0;
+}
+
+.rigi-section p.rigi-refs {
+  margin-top: .7rem;
+  font-weight: var(--unnamed-font-weight-medium);
+}
+
+/* INDUSTRIES */
+
+.rigi-industries {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--column-gap);
+  margin-top: 2rem;
+}
+
+.rigi-industry {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: left;
+  display: flex;
+  align-items: center;
+}
+
+.rigi-industry img {
+  margin: 1rem 1rem 1rem 0;
+  width: 5vw;
+  height: 5vw;
+}
+
+/* CLIENT LOGOS: same marquee as the home page */
+
+.rigi-clients-title {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-de7034);
+  text-align: center;
+  margin: 3rem 0 1rem;
+}
+
+.rigi-marquee {
+  mask: linear-gradient(to right, transparent, black 10%, black 90%, transparent 100%);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.rigi-marquee-content {
+  display: flex;
+  animation: rigi-marquee 80s linear infinite;
+}
+
+.rigi-marquee-tag {
+  width: 200px;
+  margin: 0 .5em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rigi-marquee-tag img {
+  width: 200px;
+  height: auto;
+  filter: grayscale(1);
+}
+
+@keyframes rigi-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* REASONS */
+
+.rigi-reasons {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.rigi-reasons li {
+  display: flex;
+  align-items: center;
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--text-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  margin-bottom: 1rem;
+}
+
+.rigi-reasons img {
+  width: 2.2vw;
+  height: 2.2vw;
+  min-width: 24px;
+  min-height: 24px;
+  margin-right: 1rem;
+}
+
+/* CONTACT */
+
+.rigi-contact {
+  background-color: var(--unnamed-color-de7034);
+  background-image: url('../../assets/Orange-Pattern.webp'), url('../../assets/Orange-Pattern.jpg');
+  background-size: 50px;
+  background-repeat: repeat;
+}
+
+.rigi-contact h4, .rigi-contact h5, .rigi-contact p, .rigi-contact-data a {
+  color: var(--unnamed-color-ffffff) !important;
+}
+
+.rigi-contact a.rigi-button, .rigi-contact a.rigi-button.orange {
+  background: var(--unnamed-color-261942) 0% 0% no-repeat padding-box;
+}
+
+.rigi-contact a.rigi-button:hover, .rigi-contact a.rigi-button.orange:hover {
+  background: var(--unnamed-color-365d5c) 0% 0% no-repeat padding-box;
+}
+
+.rigi-contact-text {
+  margin-top: 1.5rem;
+}
+
+.rigi-contact-data {
+  margin-top: 1rem;
+}
+
+
+.rigi-buttons {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* MOBILE DEVICES */
+
+@media all and (max-width:767px) {
+  #rigi-banner {
+    height: auto;
+    min-height: var(--banner-height);
+    background-image: url('../../assets/ContactUs-Banner768.webp'), url('../../assets/ContactUs-Banner768.jpg');
+    background-position: 20% 0%;
+  }
+  .rigi-banner-container {
+    display: block;
+    padding: 2rem 0;
+  }
+  .rigi-banner-text {
+    margin-left: 38%;
+  }
+  #rigi-banner h1 {
+    font-size: 22px;
+  }
+  #rigi-banner p {
+    display: none;
+  }
+  .rigi-banner-button a, a.rigi-button {
+    font-size: 13px;
+    padding: .7rem 1.2rem;
+  }
+  .rigi-section {
+    padding: 2.5rem 0;
+  }
+  .rigi-text {
+    max-width: none;
+  }
+  .rigi-stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 1.5rem;
+  }
+  .rigi-stat {
+    font-size: 14px;
+  }
+  .rigi-stat img {
+    width: 18vw;
+    height: 18vw;
+  }
+  .rigi-cards {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .rigi-card {
+    border-radius: 20px;
+  }
+  .rigi-card.wide {
+    display: block;
+  }
+  .rigi-card img, .rigi-industry img {
+    width: 12vw;
+    height: 12vw;
+  }
+  .rigi-card-title, .rigi-column-title {
+    font-size: 16px;
+  }
+  .rigi-columns {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .rigi-industries {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rigi-industry {
+    font-size: 14px;
+  }
+  .rigi-marquee-tag, .rigi-marquee-tag img {
+    width: 130px;
+  }
+  .rigi-buttons {
+    flex-flow: column;
+    align-items: stretch;
+  }
+}
+
+/* TABLET */
+
+@media all and (min-width: 768px) and (max-width: 1023px) {
+  #rigi-banner {
+    height: var(--banner-height);
+    background-image: url('../../assets/ContactUs-Banner1024.webp'), url('../../assets/ContactUs-Banner1024.jpg');
+  }
+  .rigi-banner-container {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .rigi-banner-text {
+    grid-column: 4/9;
+  }
+  #rigi-banner p {
+    font-size: 2.2vw;
+  }
+  .rigi-banner-button a, a.rigi-button {
+    font-size: 1.8vw;
+    padding: .7rem 1.5rem;
+  }
+  .rigi-text {
+    max-width: none;
+  }
+  .rigi-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rigi-card-title, .rigi-column-title, .rigi-stat {
+    font-size: 2.2vw;
+  }
+  .rigi-industries {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
