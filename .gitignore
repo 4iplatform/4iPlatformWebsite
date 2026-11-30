@@ -32,3 +32,7 @@ published-website/pt/**/assets
 published-website/**/manifest.json
 published-website/**/host.config.json
 /.vs/slnx.sqlite
+
+# Local working material (marketing sources, drafts). The repository is public:
+# nothing in this folder is committed or deployed.
+/marketing/
