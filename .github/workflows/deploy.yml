@@ -1,0 +1,115 @@
+name: Build and deploy website
+
+# CI: every pull request to main is built.
+# CD: every push to main is built and uploaded to the production server.
+# Manual runs default to a dry run that only lists what would change.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.github/**'
+      - '**.md'
+      - 'README.txt'
+      - 'LICENSE'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: list what would change on the server without uploading anything'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'deploy-production' }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build all sites and languages
+        run: npm run release
+
+      - name: Check build output
+        run: |
+          test -s published-website/index.html
+          test -s published-website/build/_4iplatform.esm.js
+          test -s published-website/oeeasy/build/_oeeasy.esm.js
+          echo "Tracked files changed by the build:"
+          git status --short
+
+      - name: Configure SSH
+        if: github.event_name != 'pull_request'
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for v in DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret $v"; exit 1; fi
+          done
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload to production server
+        if: github.event_name != 'pull_request'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          for v in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret $v"; exit 1; fi
+          done
+          DEPLOY_PATH="${DEPLOY_PATH%/}"
+          case "$DEPLOY_PATH" in
+            /?*) ;;
+            *) echo "::error::DEPLOY_PATH must be an absolute path and cannot be /"; exit 1 ;;
+          esac
+
+          # Only files whose content differs are uploaded (--checksum).
+          # Nothing is ever deleted on the server (no --delete).
+          # The excluded files are build by-products that git also ignores.
+          args=(
+            --recursive --links --checksum --compress --itemize-changes
+            --exclude='*.do-not-use.html'
+            --exclude='manifest.json'
+            --exclude='host.config.json'
+          )
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+            echo "DRY RUN: nothing will be uploaded."
+          fi
+
+          rsync "${args[@]}" \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $DEPLOY_PORT -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            published-website/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/" | tee rsync.log
+
+          changed=$(grep -c '^[<>c]' rsync.log || true)
+          {
+            if [ "$DRY_RUN" = "true" ]; then echo "### Dry run"; else echo "### Deployed"; fi
+            echo "Files and folders changed: $changed"
+          } >> "$GITHUB_STEP_SUMMARY"
