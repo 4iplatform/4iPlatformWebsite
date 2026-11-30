@@ -130,6 +130,9 @@ export namespace Components {
         "text": string;
         "text1": string;
     }
+    interface RigiPage {
+        "rigiLang": string;
+    }
     interface ScheduleDemo {
         "_lang": string;
         "main_title": string;
@@ -326,6 +329,12 @@ declare global {
         prototype: HTMLProductsBannerElement;
         new (): HTMLProductsBannerElement;
     };
+    interface HTMLRigiPageElement extends Components.RigiPage, HTMLStencilElement {
+    }
+    var HTMLRigiPageElement: {
+        prototype: HTMLRigiPageElement;
+        new (): HTMLRigiPageElement;
+    };
     interface HTMLScheduleDemoElement extends Components.ScheduleDemo, HTMLStencilElement {
     }
     var HTMLScheduleDemoElement: {
@@ -396,6 +405,7 @@ declare global {
         "product-display": HTMLProductDisplayElement;
         "product-specs": HTMLProductSpecsElement;
         "products-banner": HTMLProductsBannerElement;
+        "rigi-page": HTMLRigiPageElement;
         "schedule-demo": HTMLScheduleDemoElement;
         "schedule-oeeasy": HTMLScheduleOeeasyElement;
         "site-root": HTMLSiteRootElement;
@@ -533,6 +543,9 @@ declare namespace LocalJSX {
         "text"?: string;
         "text1"?: string;
     }
+    interface RigiPage {
+        "rigiLang"?: string;
+    }
     interface ScheduleDemo {
         "_lang"?: string;
         "main_title"?: string;
@@ -593,6 +606,7 @@ declare namespace LocalJSX {
         "product-display": ProductDisplay;
         "product-specs": ProductSpecs;
         "products-banner": ProductsBanner;
+        "rigi-page": RigiPage;
         "schedule-demo": ScheduleDemo;
         "schedule-oeeasy": ScheduleOeeasy;
         "site-root": SiteRoot;
@@ -633,6 +647,7 @@ declare module "@stencil/core" {
             "product-display": LocalJSX.ProductDisplay & JSXBase.HTMLAttributes<HTMLProductDisplayElement>;
             "product-specs": LocalJSX.ProductSpecs & JSXBase.HTMLAttributes<HTMLProductSpecsElement>;
             "products-banner": LocalJSX.ProductsBanner & JSXBase.HTMLAttributes<HTMLProductsBannerElement>;
+            "rigi-page": LocalJSX.RigiPage & JSXBase.HTMLAttributes<HTMLRigiPageElement>;
             "schedule-demo": LocalJSX.ScheduleDemo & JSXBase.HTMLAttributes<HTMLScheduleDemoElement>;
             "schedule-oeeasy": LocalJSX.ScheduleOeeasy & JSXBase.HTMLAttributes<HTMLScheduleOeeasyElement>;
             "site-root": LocalJSX.SiteRoot & JSXBase.HTMLAttributes<HTMLSiteRootElement>;
