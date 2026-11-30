@@ -8,7 +8,8 @@ type OeeMenu = {
   calculator: string,
   contactus: string,
   support: string,
-  developer: string
+  developer: string,
+  bookdemo: string
 }
 @Component({
   tag: 'oeeasy-header',
@@ -41,6 +42,7 @@ export class OeeasyHeader {
       contactus: 'CONTACT US',
       support: 'Support',
       developer: "Developer",
+      bookdemo: "Book a Demo"
     },
     es: {
       whatisoee: '¿Qué es OEE?',
@@ -51,7 +53,8 @@ export class OeeasyHeader {
       calculator: 'Calculadora OEE',
       contactus: 'CONTACTO',
       support: 'Support',
-      developer: "Developer"
+      developer: "Developer",
+      bookdemo: "Agende su Demo"
     },
     pt: {
       whatisoee: 'O que é OEE?',
@@ -62,7 +65,8 @@ export class OeeasyHeader {
       calculator: 'Calculadora OEE',
       contactus: 'CONTATO',
       support: 'Support',
-      developer: "Developer"
+      developer: "Developer",
+      bookdemo: "Agende sua Demo"
     }
   }
 
@@ -71,9 +75,10 @@ export class OeeasyHeader {
       <Host>
         <header class="header" id="header">
           <div class="header-info">
+            <a href="https://4iplatform.com/meet" target="_blank" class="header-info-data orange">{this.dictionary[this._headerlang].bookdemo}</a>
             <a href="https://4iplatform.com"  class="header-info-data oeeasy-img"><img width="219" height="51" src="/assets/Logos/4iplatform-logo-2.png" alt="4iplatform" /></a>
             <a href="mailto:sales@4iplatform.com" class="header-info-data">sales@4iplatform.com</a>
-            <span class="header-info-data">+1 412 257 1505</span>
+            <span class="header-info-data support">+1 412 257 1505</span>
             <a href="https://support.4iplatform.com" class="header-info-data support">{this.dictionary[this._headerlang].support}</a>
             <a href="https://developer.4iplatform.com" class="header-info-data support">{this.dictionary[this._headerlang].developer}</a>
           </div>

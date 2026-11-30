@@ -60,14 +60,14 @@ a.button.orange div {
     background-size: 40px;
     min-height: var(--screen-height);
     display: flex;
-    padding: 1rem 0;
+    /* padding: 1rem 0; */
 }
 
 .landing-graybg {
     background: #F9F9F9 0% 0% no-repeat padding-box;
     min-height: var(--screen-height);
     display: flex;
-    padding: 1rem 0;
+    /* padding: 1rem 0; */
 }
 
 .landing-info-grid h4 {
@@ -376,6 +376,20 @@ a {
     color: var(--unnamed-color-261942);
 }
 
+.clients-section {
+    /* padding: 2rem 0; */
+}
+
+.clients-title {
+    text-align: center;
+}
+
+.clients-title h4 {
+    font: var(--unnamed-font-style-normal) normal 900 var(--articles-title-font-size) var(--unnamed-font-family-rubik);
+    letter-spacing: var(--unnamed-character-spacing-0);
+    color: var(--unnamed-color-261942);
+}
+
 .iiot-adv-img {
     /* grid-column: 1/7; */
     grid-area: img;
@@ -598,6 +612,49 @@ a {
 .card-logo.wms{
     grid-column-end: span 2;
 }
+
+.marquee {
+    mask: linear-gradient(to right, transparent, black 10%, black 90%, transparent 100%);
+    box-sizing: border-box;
+    color: white;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.marquee-content {
+    display: flex;
+    animation: marquee 80s linear infinite /* alternate */;
+}
+
+.marquee-tag {
+    width: 200px;
+    margin: 0 .5em;
+    background: rgba(255, 255, 255, .1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s ease;
+}
+
+.marquee-tag img {
+    width: 200px;
+    height: auto;
+    filter: grayscale(1);
+}
+
+.marquee-tag:hover {
+    background: rgba(255, 255, 255, .5);
+    transform: scale(1.1);
+    /* cursor: pointer; */
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-100%);
+    }
+}
 @media all and (min-width: 1280px) {
     .card-logo {
         margin: auto;
@@ -605,6 +662,13 @@ a {
 }
 
 @media all and (max-width:767px) {
+    .marquee-tag {
+        width: 130px;
+    }
+    .marquee-tag img {
+        width: 130px;
+        height: auto;
+    }
     .banner {
         background-image: url('../../assets/Landing-Banner768.webp')/*, url('../../assets/Landing-Banner768.jpf'), url('../../assets/Landing-Banner768.jpg')*/;
         background-size: cover;
@@ -624,6 +688,9 @@ a {
         grid-template-columns: 1fr;
         grid-template-areas: "image" "title" "text""btn";
         padding: 3rem 0;
+    }
+    .clients-section {
+        padding-top: 1rem;
     }
     .landing-dotbg, .landing-graybg {
         background: var(--unnamed-color-ffffff) !important;

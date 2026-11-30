@@ -33,7 +33,7 @@ export class OeeasyHome {
       crossplatform: 'CROSS PLATFORM',
       crossplatformtext: 'Get your OEE reports, charts and graphs on all your devices: smartphone, tablet, desktop.',
       oeeasybenefits: 'THE BENEFITS OF OEEASY',
-      scheduleademo: 'SCHEDULE A DEMO',
+      scheduleademo: 'BOOK A DEMO',
       learnhowitworks: 'LEARN HOW IT WORKS'
 
       , whatisoeeasytext: <p class="oeeasy-description">OEEasy is a web-based solution that automatically calculates the OEE of your production lines and generates reports to analyze the efficiency and effectiveness of your production. The solution helps you evaluate OEE indicators in order to maximize your plant productivity.</p>
@@ -55,7 +55,7 @@ export class OeeasyHome {
       oeeessential2: '¿POR QUÉ ES IMPORTANTE MEDIR EL OEE DE SUS MÁQUINAS?',
       abouttheapp: '',
       whatisoeeasy2: '¿QUÉ ES',
-      scheduleademo: 'SOLICITAR DEMO',
+      scheduleademo: 'AGENDE SU DEMO',
 
       oeeasybenefits: 'BENEFICIOS DE OEEASY',
 
@@ -92,7 +92,7 @@ export class OeeasyHome {
       oeeessential2: 'POR QUE MEDIR O OEE EM SUAS MÁQUINAS?',
       abouttheapp: '',
       whatisoeeasy2: 'O QUE É ',
-      scheduleademo: 'AGENDE UMA DEMONSTRAÇÃO',
+      scheduleademo: 'AGENDE SUA DEMO',
 
 
       oeeasybenefits: 'Benefícios do OEEasy',
@@ -341,18 +341,11 @@ export class OeeasyHome {
               </h4>
               {this.dictionary[this.oeeasy_lang].whatisoeeasytext}
 
-              {
-                this.oeeasy_lang == 'en' ?
-                  <div onClick={() => this.openForm()} class="oeeasy-button orangebg section-button">
-                    {this.dictionary[this.oeeasy_lang].scheduleademo}
-                  </div>
-                  :
-                  <div class="oeeasy-button orangebg section-button">
-                    <a target='_blank' href='https://meetings.hubspot.com/julian-emanuel/julian-emanueldemo-4i-oeeasy?uuid=d590351f-43a8-440b-8f3f-60268f318d9d'>
-                      {this.dictionary[this.oeeasy_lang].scheduleademo}
-                    </a>
-                  </div>
-              }
+              <div class="oeeasy-button orangebg section-button">
+                <a target='_blank' href='https://4iplatform.com/meet'>
+                  {this.dictionary[this.oeeasy_lang].scheduleademo}
+                </a>
+              </div>
 
             </div>
             <div class="computer-container" style={{ gridArea: 'img' }}>
