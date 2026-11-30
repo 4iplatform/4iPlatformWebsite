@@ -27,7 +27,7 @@ export class AppHome {
       ourproducts: "Our Products",
       howwedoit: "How we do it",
       newgold: "DATA IS THE NEW GOLD",
-      talktoexperts: "TALK TO OUR EXPERTS",
+      talktoexperts: "BOOK A DEMO",
       increaseproductivity: "3 STEPS TO INCREASE PRODUCTIVITY",
       datacollection: "Data Collection",
       datacollectionbutton: "DATA COLLECTION PRODUCTS",
@@ -54,6 +54,7 @@ export class AppHome {
       , whatwedotext: <p><b>4i Platform</b> guides companies towards smart manufacturing in an agile and efficient way. We accompany companies in their digital transformation process to boost their plant productivity through the adoption of <b>IIoT Solutions</b>. Our platform provides a comprehensive view of your plant processes and enables real-time monitoring of all equipment 24/7 in real time.</p>
       , howwedoittext: <p>Our platform, through hardware components, software and cloud services, allows you to <b>acquire, store and visualize</b> production data efficiently. We offer a complete range of technological solutions designed to facilitate data management in your production processes.</p>
       , _4iApps: "4i Solutions."
+      , someclients: "SOME OF OUR CLIENTS"
     },
     es: {
       title1: "FABRICACIÓN",
@@ -69,7 +70,7 @@ export class AppHome {
       ourproducts: "Nuestros productos",
       howwedoit: "Cómo lo hacemos",
       newgold: "SIN DATOS, NO HAY INFORMACIÓN",
-      talktoexperts: "HABLE CON NUESTROS EXPERTOS",
+      talktoexperts: "AGENDE SU DEMO",
       increaseproductivity: "3 PASOS PARA AUMENTAR LA PRODUCTIVIDAD EN PLANTA",
       datacollection: "Adquisición de datos",
       datacollectionbutton: "VER PRODUCTOS",
@@ -98,6 +99,7 @@ export class AppHome {
       ,
       howwedoittext: <p>Nuestra plataforma, por medio de componentes de hardware, software y servicios en la nube, permite <b>adquirir, almacenar y visualizar</b> datos de producción de manera eficiente. Ofrecemos una gama completa de soluciones tecnológicas diseñadas para facilitar la gestión de datos en sus procesos de producción.</p>
       , _4iApps: "4i Soluciones."
+      , someclients: "ALGUNOS DE NUESTROS CLIENTES"
     }
     ,
     pt: {
@@ -114,7 +116,7 @@ export class AppHome {
       ourproducts: "Nossos produtos",
       howwedoit: "Como fazemos",
       newgold: "SEM DADOS, SEM INFORMAÇÃO",
-      talktoexperts: "FALE CONOSCO",
+      talktoexperts: "AGENDE SUA DEMO",
       increaseproductivity: "3 PASSOS PARA AUMENTAR A PRODUTIVIDADE",
       datacollection: "Aquisição de dados",
       datacollectionbutton: "VER PRODUTOS",
@@ -142,6 +144,7 @@ export class AppHome {
       , whatwedotext: <p><b>4i Platform</b> orienta as empresas em direção à <b>manufatura inteligente</b> de forma ágil e eficiente. Acompanhamos as empresas em seu processo de transformação digital para aumentar a produtividade de suas fábricas por meio da adoção de <b>Soluções IoT</b>. Nossa plataforma oferece uma visão abrangente dos processos de sua fábrica e permite o monitoramento em tempo real de todos os equipamentos, 24/7 em tempo real.</p>
       , howwedoittext: <p>Nossa plataforma, por meio de componentes de hardware, software e serviços em nuvem, permite que você <b>adquira, armazene e visualize</b> dados de produção com eficiência. Oferecemos uma linha completa de soluções tecnológicas projetadas para facilitar o gerenciamento de dados em seus processos de produção.</p>
       , _4iApps: "Soluções 4i."
+      , someclients: "ALGUMOS DE NOSSA CLIENTES"
     }
   }
 
@@ -178,6 +181,37 @@ export class AppHome {
       improving: 'Gráfico de estatísticas em um fundo azul com os seguintes textos: “Após 4 meses de implementação, um grande número de usuários demonstrou, em média: 24% de melhoria na eficiência geral do equipamento (OEE). Redução de 16% nos defeitos do produto. Aumento de 10% na produção. Aumento de 12 pontos na utilização da mão de obra.'
     }
   }
+
+  private clientsList = [
+    "adecoagro",
+    "agrifirm",
+    "aperam",
+    "bago",
+    "baliarda",
+    "bardahl",
+    "biogenesis-bago",
+    "bodegas-norton",
+    "cementos-progreso",
+    "conaprole",
+    "cowgirl-creamery",
+    "diana",
+    "farmaco-uruguayo",
+    "galia",
+    "golan",
+    "grupo-penaflor",
+    "jaboneria-wilson",
+    "Just",
+    "lasca",
+    "Ledesma",
+    "matthews",
+    "pradecon",
+    "reckitt",
+    "sherwin-williams",
+    "tata",
+    "trivento",
+    "unilever",
+    "wega"
+  ];
 
 
   componentWillLoad() {
@@ -290,6 +324,25 @@ export class AppHome {
             </p>
           </div>
 
+          <section class="clients-section">
+            <div class="marquee">
+              {[1, 2].map((copy) => (
+                <div class="marquee-content" key={copy}>
+                  {this.clientsList.map((client) => (
+                    <div class="marquee-tag">
+                      <picture>
+                        <source type="image/webp" srcSet={`/assets/clients-logos/color/webp/${client}-small.webp`} media="(max-width: 767px)" />
+                        <source type="image/jpg" srcSet={`/assets/clients-logos/color/${client}-small.png`} media="(max-width: 767px)" />
+                        <source type="image/webp" srcSet={`/assets/clients-logos/color/webp/${client}.webp`} />
+                        <source type="image/jpeg" srcSet={`/assets/clients-logos/color/${client}.png`} />
+                        <img width="200" height="200" class="marquee-img" loading="lazy" src={`/assets/clients-logos/color/${client}.png`} alt={client} />
+                      </picture>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
           <section class="who-we-are landing-dotbg">
             <div class="landing-info-grid normal info">
               <div class="info landing-info-title" style={{ gridArea: 'title' }}>
@@ -309,9 +362,6 @@ export class AppHome {
                   this.dictionary[this._homelang].whowearetext
                 }
               </div>
-              <div class="landing-info-button" style={{ gridArea: 'btn' }}>     <a onClick={() => this.displayModal('our-team')} class="button orange">
-                <div class="uppercase-text">{this.dictionary[this._homelang].ourteam}</div>
-              </a></div>
             </div>
           </section>
           <section id="what-we-do" class="what-we-do landing-graybg">
@@ -337,7 +387,6 @@ export class AppHome {
               </div> */}
               <div class="landing-info-button" style={{ gridArea: 'btn' }}>
                 <stencil-route-link anchorClass='button orange'
-                  class="button orange"
                   url={this._route === '/' ? '/data-applications' : `/${this._homelang}/data-applications`}
                 >
                   <div class="uppercase-text">{this.dictionary[this._homelang].ourproducts}</div>
@@ -372,20 +421,11 @@ export class AppHome {
               <div class="landing-info-text" style={{ gridArea: 'text' }}>
                 {this.dictionary[this._homelang].howwedoittext}
               </div>
-              {
-                this._homelang == 'en' ?
-                  <div class="landing-info-button" style={{ gridArea: 'btn' }}>
-                    <a onClick={() => this.openForm()} class="button orange">
-                      <div class="uppercase-text">{this.dictionary[this._homelang].talktoexperts}</div>
-                    </a>
-                  </div>
-                  :
-                  <div class="landing-info-button" style={{ gridArea: 'btn' }}>
-                    <a target='_blank' href='https://meetings.hubspot.com/julian-emanuel/julian-emanueldemo-4i-oeeasy?uuid=d590351f-43a8-440b-8f3f-60268f318d9d'class="button orange">
-                      <div class="uppercase-text">{this.dictionary[this._homelang].talktoexperts}</div>
-                    </a>
-                  </div>
-              }
+              <div class="landing-info-button" style={{ gridArea: 'btn' }}>
+                <a target='_blank' href='https://4iplatform.com/meet' class="button orange">
+                  <div class="uppercase-text">{this.dictionary[this._homelang].talktoexperts}</div>
+                </a>
+              </div>
             </div>
           </section>
 

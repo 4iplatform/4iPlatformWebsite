@@ -384,7 +384,7 @@ export class DataProcessing {
             <div class="demo-button" onClick={() => this.openForm()}>{this.dictionary[this._procLang].scheduledemo}</div>
             :
             <div class="demo-button">
-              <a target='_blank' href='https://meetings.hubspot.com/julian-emanuel/julian-emanueldemo-4i-oeeasy?uuid=d590351f-43a8-440b-8f3f-60268f318d9d'>
+              <a target='_blank' href='https://4iplatform.com/meet'>
                 <div class="">{this.dictionary[this._procLang].scheduledemo}</div>
               </a>
             </div>

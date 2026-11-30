@@ -11,7 +11,8 @@ type Menu = {
   datacollection: string,
   dataprocessing: string,
   dataapplications: string,
-  tools: string
+  tools: string,
+  bookdemo: string
 }
 
 @Component({
@@ -49,7 +50,8 @@ export class HeaderComponent {
       datacollection: "Data Collection",
       dataprocessing: "Data Processing",
       dataapplications: "Data Analysis",
-      tools: "4i Tools"
+      tools: "4i Tools",
+      bookdemo: "Book a Demo"
     },
     es: {
       mail: "sales@4iplatform.com",
@@ -63,7 +65,8 @@ export class HeaderComponent {
       datacollection: "Adquisición de datos",
       dataprocessing: "Procesamiento de datos",
       dataapplications: "Análisis de datos",
-      tools: "Herramientas 4i"
+      tools: "Herramientas 4i",
+      bookdemo: "Agende su Demo"
     },
     pt: {
       mail: "sales@4iplatform.com",
@@ -77,7 +80,8 @@ export class HeaderComponent {
       datacollection: "Aquisição de dados",
       dataprocessing: "Processamento de dados",
       dataapplications: "Análise de dados",
-      tools: "Ferramentas 4i"
+      tools: "Ferramentas 4i",
+      bookdemo: "Agende sua Demo"
     }
   }
 
@@ -86,9 +90,10 @@ export class HeaderComponent {
       <Host>
         <header class="header" id="header">
           <div class="header-info">
+            <a href="https://4iplatform.com/meet" target="_blank" class="header-info-data orange">{this.dictionary[this._headerlang].bookdemo}</a>
             <a href={this._headerlang == 'en' ? `/oeeasy` : `/${this._headerlang}/oeeasy`}  class="header-info-data oeeasy-img"><img width="93" height="30" src="/assets/Logos/oee_logo-curvasFull.svg" alt="OEEasy" /></a>
             <a href="mailto:sales@4iplatform.com" class="header-info-data">sales@4iplatform.com</a>
-            <span class="header-info-data">+1 412 257 1505</span>
+            <span class="header-info-data support">+1 412 257 1505</span>
             <a href="https://support.4iplatform.com" class="header-info-data support">{this.dictionary[this._headerlang].support}</a>
             <a href="https://developer.4iplatform.com" class="header-info-data support">{this.dictionary[this._headerlang].developer}</a>
           </div>

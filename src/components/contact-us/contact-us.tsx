@@ -11,21 +11,77 @@ export class ContactUs {
       title: "DIGITALIZE YOUR DATA WITH 4i PLATFORM",
       subtitle: "We would like to introduce you how our solutions can be integrated into your operations and help your company reach new levels of performance.",
       contactus: "CONTACT US",
-      direction: "600 Old Pond Rd, Suite 505A, Bridgeville, PA 15017, United States"
+      direction: "600 Old Pond Rd, Suite 505A, Bridgeville, PA 15017, United States",
+      bookdemo: "BOOK A DEMO",
+      ourpartners: "OUR PARTNERS",
+      AR: "Argentina",
+      BR: "Brazil",
+      CL: "Chile",
+      CO: "Colombia",
+      DO: "Dominican Republic",
+      EC: "Ecuador",
+      SV: "El Salvador",
+      GT: "Guatemala",
+      MX: "Mexico",
+      PE: "Peru",
+      UY: "Uruguay",
+      ES: "Spain"
     },
     es: {
       title: "DIGITALICE SUS DATOS CON 4i PLATFORM ",
       subtitle: "Nos encantaría presentarle cómo nuestras soluciones pueden integrarse en sus operaciones y acompañar a su empresa para alcanzar nuevos niveles de rendimiento.",
       contactus: "CONTACTO",
-      direction: "600 Old Pond Rd, Suite 505A, Bridgeville, PA 15017, Estados Unidos"
+      direction: "600 Old Pond Rd, Suite 505A, Bridgeville, PA 15017, Estados Unidos",
+      bookdemo: "AGENDE SU DEMO",
+      ourpartners: "PARTNERS",
+      AR: "Argentina",
+      BR: "Brasil",
+      CL: "Chile",
+      CO: "Colombia",
+      DO: "República Dominicana",
+      EC: "Ecuador",
+      SV: "El Salvador",
+      GT: "Guatemala",
+      MX: "México",
+      PE: "Perú",
+      UY: "Uruguay",
+      ES: "España"
     },
     pt: {
       title: "DIGITALIZE SEUS DADOS COM 4i PLATFORM",
       subtitle: "Gostaríamos de apresentar a você como nossas soluções podem se integrar às suas operações e ajudar sua empresa a atingir novos níveis de desempenho.",
       contactus: "CONTATE-NOS",
-      direction: "600 Old Pond Rd, Suite 505A, Bridgeville, PA 15017, Estados Unidos"
+      direction: "600 Old Pond Rd, Suite 505A, Bridgeville, PA 15017, Estados Unidos",
+      bookdemo: "AGENDE SUA DEMO",
+      ourpartners: "PARTNERS",
+      AR: "Argentina",
+      BR: "Brasil",
+      CL: "Chile",
+      CO: "Colômbia",
+      DO: "República Dominicana",
+      EC: "Equador",
+      SV: "El Salvador",
+      GT: "Guatemala",
+      MX: "México",
+      PE: "Peru",
+      UY: "Uruguai",
+      ES: "Espanha"
     }
   }
+  private partners = [
+    { country: "AR", partner_list: [{ name: "Ampexa S.A.", mail: "info@ampexa.com", phone: "" }] },
+    { country: "BR", partner_list: [{ name: "PID", mail: "nelson@pidbrasil.com.br", phone: "(43) 3348 2908" }] },
+    { country: "CL", partner_list: [{ name: "Sepici", mail: "raulhoyas@sepici.cl", phone: "(56) 9 5008 3509" }] },
+    { country: "CO", partner_list: [{ name: "NVS", mail: "william.martinez@nvsautomatizacion.com", phone: "(57) 601 7176133" }] },
+    { country: "DO", partner_list: [{ name: "InfoNovacion", mail: "info@infonovacion.com", phone: "(829) 546-8014" }] },
+    { country: "EC", partner_list: [{ name: "Solest", mail: "info@solest.ec", phone: "(593) 988 012 415" }] },
+    { country: "SV", partner_list: [{ name: "Nelson Zamora", mail: "", phone: "(503) 6074-7831" }] },
+    { country: "GT", partner_list: [{ name: "Ingenieria LLS", mail: "info@ingenierialls.com", phone: "(502) 2306 9087" }] },
+    { country: "MX", partner_list: [{ name: "Gerardo Arroyo", mail: "", phone: "(52) 1 442 822 6932" }] },
+    { country: "PE", partner_list: [{ name: "Proinbus", mail: "ventas@proinbus.com", phone: "(511) 968 479 620" }] },
+    { country: "UY", partner_list: [{ name: "Ingema", mail: "info@ingema.com.uy", phone: "(598) 98 999 133" }] },
+    { country: "ES", partner_list: [{ name: "Salmec Automation", mail: "", phone: "(34) 918 706 909" }] }
+  ]
 
   displayModal(modalcontent: string) {
     // this.displayModalItem = true;
@@ -59,19 +115,11 @@ export class ContactUs {
             <div class="contact-banner-text">
               <h1>{this.dictionary[this.contactLang].title}</h1>
               <p>{this.dictionary[this.contactLang].subtitle}</p>
-              {
-                this.contactLang == 'en' ?
-                  <div onClick={() => this.openForm()} class="contact-form-button">
-                    {this.dictionary[this.contactLang].contactus}
-                  </div>
-                  :
-                  <div class="contact-form-button">
-                    <a target='_blank' href='https://meetings.hubspot.com/julian-emanuel/julian-emanueldemo-4i-oeeasy?uuid=d590351f-43a8-440b-8f3f-60268f318d9d'>
-
-                      {this.dictionary[this.contactLang].contactus}
-                    </a>
-                  </div>
-              }
+              <div class="contact-form-button">
+                <a target='_blank' href='https://4iplatform.com/meet'>
+                  {this.dictionary[this.contactLang].bookdemo}
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -90,7 +138,12 @@ export class ContactUs {
               </div>
               <p>{this.dictionary[this.contactLang].direction} <br /> +1 412 257 1505 <br />
                 <a href="mailto:sales@4iplatform.com">sales@4iplatform.com</a>
-                <br /><a href="https://www.4iplatform.com">www.4iplatform.com</a> </p>
+                <br /><a href="https://www.4iplatform.com">www.4iplatform.com</a></p>
+              <div class="contact-demo-btn button orange">
+                <a target="_blank" href="https://4iplatform.com/meet" class="">
+                  <div class="uppercase-text">{this.dictionary[this.contactLang].bookdemo}</div>
+                </a>
+              </div>
 
               <div>
                 <div class="content-paragraph">
@@ -116,6 +169,31 @@ export class ContactUs {
 
               </div>
             </div>
+          </div>
+        </div>
+        <div class="partners-information">
+          <h4>{this.dictionary[this.contactLang].ourpartners}</h4>
+          <div class="partners-container">
+            {this.partners.map((item) => (
+              <div key={item.country} class="">
+                <div class="partner-location">
+                  {this.dictionary[this.contactLang][item.country]?.toUpperCase() || item.country.toUpperCase()}
+                </div>
+                {item.partner_list && item.partner_list.length > 0 && (
+                  <div class="partner">
+                    {item.partner_list.map((partner) => (
+                      <div key={partner.name}>
+                        <div class="partner-name">{partner.name}</div>
+                        <div class="partner-info">
+                          <div>{partner.mail}</div>
+                          <div>{partner.phone}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
         <footer-component _lang={this.contactLang}>

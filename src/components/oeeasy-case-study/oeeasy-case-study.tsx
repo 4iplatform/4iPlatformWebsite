@@ -54,7 +54,7 @@ export class OeeasyCaseStudy {
       yearkg: 'In one year (kg)',
       contactourexperts: 'Contact Our Experts',
       improvewithoeeasy: 'USE OEEASY TO IMPROVE YOUR OPERATIONS AND START MAKING DATA DRIVEN DECISIONS',
-      scheduleademo: 'SCHEDULE A DEMO',
+      scheduleademo: 'BOOK A DEMO',
       bottlefillinglineexperience: 'OEEASY was implemented in a bottle filling line for one year. We invite you to see the extraordinary results.'
       ,oeeincrease : "After 12 months, the bottle filing line increased the OEE from 37 to 67%, without any machine nor operational modification."
       ,lossreduction : "After 12 months, productions losses were reduced from 174 to 79 hours."
@@ -83,7 +83,7 @@ export class OeeasyCaseStudy {
       resultstext: 'Al implementar OEEasy en un año, la línea ganó 800 hs de producción a velocidad nominal, lo cual equivale a un mes de producción ganada.',
       contactourexperts: 'Contacte a nuestros expertos',
       improvewithoeeasy: 'IMPLEMENTE OEEASY PARA AUMENTAR EL RENDIMIENTO DE SUS OPERACIONES.',
-      scheduleademo: 'SOLICITAR DEMO',
+      scheduleademo: 'AGENDE SU DEMO',
       oeecalculator: 'Calculadora OEE',
 
       learnhowmuch: 'DESCUBRA CUÁNTO AHORRARÍA',
@@ -132,7 +132,7 @@ export class OeeasyCaseStudy {
       resultstext: 'Nos primeiros 12 meses, a linha de produção aumentou seu tempo de operação em 800 horas. Essa melhoria é equivalente a um mês inteiro de produção.',
       contactourexperts: 'Entre em contato com nossos especialistas',
       improvewithoeeasy: 'USE OEEASY PARA MELHORAR SUAS OPERAÇÕES E COMEÇAR A TOMAR DECISÕES BASEADAS EM DADOS',
-      scheduleademo: 'AGENDE UMA DEMONSTRAÇÃO',
+      scheduleademo: 'AGENDE SUA DEMO',
       oeecalculator: 'Calculadora de OEE',
 
       learnhowmuch: 'SAIBA QUANTO VOCÊ ECONOMIZARIA',
@@ -478,18 +478,11 @@ export class OeeasyCaseStudy {
                 {this.dictionary[this.casestudy_lang].improvewithoeeasy}
               </h4>
             </div>
-            {
-                this.casestudy_lang == 'en' ?
-                  <div onClick={() => this.openForm()} class="schedule-demo-button">
-                    {this.dictionary[this.casestudy_lang].scheduleademo}
-                  </div>
-                  :
-                  <div class="schedule-demo-button">
-                    <a target='_blank' href='https://meetings.hubspot.com/julian-emanuel/julian-emanueldemo-4i-oeeasy?uuid=d590351f-43a8-440b-8f3f-60268f318d9d'>
-                    {this.dictionary[this.casestudy_lang].scheduleademo}
-                    </a>
-                  </div>
-              }
+            <div class="schedule-demo-button">
+              <a target='_blank' href='https://4iplatform.com/meet'>
+                {this.dictionary[this.casestudy_lang].scheduleademo}
+              </a>
+            </div>
    
           </div>
           {/* <div class="experts-image-container"> */}

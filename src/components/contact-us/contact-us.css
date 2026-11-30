@@ -52,6 +52,21 @@
   width: 100%;
 }
 
+.partner-location {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-de7034);
+  text-align: left;
+}
+
+.partners-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-column-gap: var(--column-gap);
+  margin: 1.5em var(--document-sides-margin);
+  width: 100%;
+}
+
 .contact-map-container {
   grid-column: 1/8;
 }
@@ -64,10 +79,20 @@
   grid-column: 9/13;
 }
 
-.contact-information h4 {
+.contact-information h4, .partners-information h4 {
   font: var(--unnamed-font-style-normal) normal 900 var(--articles-title-font-size) var(--unnamed-font-family-rubik);
   letter-spacing: var(--unnamed-character-spacing-0);
   color: var(--unnamed-color-261942);
+}
+
+.partners-information {
+  padding: 3.5rem 0px;
+  background: linear-gradient(rgba(255, 255, 255, .4), rgba(255, 255, 255, .4)), url(../../assets/Fondo-Punteado-Crop.png) 0% 0% repeat padding-box;
+  background-size: 40px;
+}
+
+.partners-information h4 {
+  text-align: center;
 }
 
 .contact-information h5 {
@@ -82,11 +107,11 @@
   color: var(--unnamed-color-261942);
 }
 
-.contact-information p, .partners-button{
+.contact-information p, .contact-demo-btn{
   margin-top: 1.7rem;
 }
 
-.partners-button {
+.contact-demo-btn {
   /* font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 26px var(--unnamed-font-family-rubik); */
   font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.3vw var(--unnamed-font-family-rubik);
   letter-spacing: var(--unnamed-character-spacing-0);
@@ -95,7 +120,6 @@
   background: #DD580E 0% 0% no-repeat padding-box;
   box-shadow: 6px 0px 16px #0000007A;
   border-radius: 49px;
-  width: 60%;
   padding: 1rem 0;
   transition: all .3s ease-out;
   /* margin-top: 1rem; */
@@ -122,7 +146,7 @@
   background: #DD580E 0% 0% no-repeat padding-box;
 }
 
-.partners-button:hover {
+.contact-demo-btn:hover {
   background: var(--unnamed-color-365d5c) 0% 0% no-repeat padding-box;
 }
 
@@ -201,9 +225,32 @@ inputinput[type="text"], input[type="email"] {
   height: 67px;
 }
 
+.partner-name {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--articles-subtitle-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: left;
+}
+
+.partner-info {
+  font: var(--unnamed-font-style-normal) normal 300 var(--text-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: left;
+  margin-bottom: 1.6vw;
+}
+
 /* MOBILE DEVICES*/
 
 @media all and (max-width:767px) {
+  .partners-information {
+    padding: 2.0rem 0px 0.1rem;
+  }
+  .partners-container {
+    grid-template-columns: repeat(1, 1fr);
+    grid-row-gap: var(--column-gap);
+    width: auto;
+  }
   #contact-banner {
     height: var(--banner-height);
     background-image:url('../../assets/ContactUs-Banner768.webp'), url('../../assets/ContactUs-Banner768.jpg');
@@ -248,7 +295,7 @@ inputinput[type="text"], input[type="email"] {
   .contact-information>div {
     order: 4;
   }
-  .partners-button , .contact-form-button{
+  .contact-demo-btn , .contact-form-button{
     font-size: 12px;
     padding: .3rem;
   }
@@ -260,6 +307,9 @@ inputinput[type="text"], input[type="email"] {
 /* TABLET */
 
 @media all and (min-width: 768px) and (max-width: 1023px) {
+  .partners-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
   #contact-banner {
     height: var(--banner-height);  
     background-image:url('../../assets/ContactUs-Banner1024.webp'), url('../../assets/ContactUs-Banner1024.jpg');
@@ -289,13 +339,13 @@ inputinput[type="text"], input[type="email"] {
   .contact-information p, .contact-information>div {
     margin: auto 0;
   }
-  .partners-button, .contact-form-button {
+  .contact-demo-btn, .contact-form-button {
     font-size: 1.5vw;
 
     width: 100%;
     padding: .5rem 0;
   }
-  .partners-button{
+  .contact-demo-btn{
     margin: 0;
   }
 }
@@ -303,7 +353,7 @@ inputinput[type="text"], input[type="email"] {
 /*  DESKTOP MEDIUM */
 
 @media all and (max-width: 1280px) and (min-width:1024px) {
-  .partners-button, .contact-form-button{
+  .contact-demo-btn, .contact-form-button{
     width: auto;
   }.contact-information> p , .contact-information> div{
     margin-bottom: 1rem;

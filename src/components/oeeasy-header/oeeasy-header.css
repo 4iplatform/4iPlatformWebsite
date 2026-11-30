@@ -78,6 +78,14 @@ a {
   align-items: center;
 }
 
+.header-info-data.orange {
+  color: var(--unnamed-color-de7034);
+}
+
+.menu-item-2.orange {
+  color: var(--unnamed-color-de7034);
+}
+
 .oeeasy-header-menu img.menu-logo {
   align-self: flex-start;
   /* width: 20vw; */
@@ -303,6 +311,7 @@ li {
   }
   .header-info {
     justify-content: center;
+    flex-flow: row-reverse;
   }
   .oeeasy-menu-btn {
     grid-column: 1/2;
