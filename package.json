@@ -35,5 +35,5 @@
     "@types/node": "^20.8.7",
     "workbox-build": "^4.3.1"
   },
-  "license": "MIT"
+  "license": "UNLICENSED"
 }
