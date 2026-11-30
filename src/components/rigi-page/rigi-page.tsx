@@ -8,6 +8,8 @@ export class RigiPage {
   @Prop() rigiLang: string = "es";
 
   private meetUrl = 'https://4iplatform.com/meet';
+  private fluxbeeUrl = 'https://fluxbee.ai/';
+  private successStoriesUrl = 'https://landing.4iplatform.com/casos-de-exito';
 
   private dictionary = {
     es: {
@@ -19,40 +21,141 @@ export class RigiPage {
       whowearetitle: "TECNOLOGÍA PROPIA Y RESPALDO LOCAL",
       whoweare1: <p><b>4i Platform</b> (razón social <b>Ampexa S.A.</b>) es una empresa argentina que desarrolla hardware, software y servicios en la nube para digitalizar operaciones industriales. Capturamos los datos directamente de los equipos y los convertimos en información para decidir sobre eficiencia, energía, mantenimiento y calidad.</p>,
       whoweare2: <p>Contamos con un equipo con más de veinte años de experiencia en automatización y tecnología industrial y, desde 2014, nos especializamos en la adquisición, el procesamiento y el análisis de datos de planta.</p>,
-      whoweare3: <p>Nuestra trayectoria en <b>industria pesada</b> viene de <b>AustralTek</b>, una empresa de 4i Platform dedicada a la ingeniería para la industria metalúrgica: ingeniería eléctrica, automatización, sistemas de Nivel 2 y MES, HMI/SCADA y puesta en marcha.</p>,
 
       customers: "+98 CLIENTES",
       countries: "+18 PAÍSES",
       partners: "+10 SOCIOS Y REVENDEDORES",
       roi: "RETORNO DE LA INVERSIÓN <7 MESES",
 
-      whatwedo: "Qué aportamos",
-      whatwedotitle: "INFORMACIÓN CONFIABLE PARA OPERAR MEJOR",
-      solutions: [
-        { icon: "Icono-RemoteMonitoring.svg", title: "MONITOREO 24/7", text: "Estado de equipos y procesos en tiempo real, dentro y fuera de la planta." },
-        { icon: "gain-oee-reports-icon.svg", title: "EFICIENCIA DE ACTIVOS", text: "OEEasy calcula disponibilidad, productividad y calidad, y registra cada parada para analizar sus causas." },
-        { icon: "Icono-CostReduction.svg", title: "GESTIÓN DE ENERGÍA", text: "CEnergy supervisa los consumos de electricidad, agua y gas, con alertas ante desvíos o picos." },
-        { icon: "information-availability-icon.svg", title: "MANTENIMIENTO PREVENTIVO", text: "ELT sigue el uso real de cada equipo y emite alertas para reducir las paradas imprevistas." },
-        { icon: "custom-reports-icon.svg", title: "CALIDAD Y TRAZABILIDAD", text: "SPC realiza el control estadístico de procesos, con seguimiento de lotes y productos." },
-        { icon: "Icono-OpenConnectivity.svg", title: "INTEGRACIÓN ABIERTA", text: "Conexión a PLCs, instrumentos y sistemas existentes. Protocolos de Siemens, Allen Bradley y Modbus TCP." },
-      ],
-
-      fluxbeetitle: "FLUXBEE: INTELIGENCIA ARTIFICIAL APLICADA",
-      fluxbeetext: "Nuestra plataforma de fuerza de trabajo digital integra agentes autónomos de inteligencia artificial que ejecutan tareas operativas y comerciales de forma continua, conectando los procesos y datos de la empresa con sus canales de gestión y comunicación.",
-
       energy: "Energía, petróleo y gas",
       energytitle: "LOS MISMOS DESAFÍOS DE LA INDUSTRIA PESADA",
-      energytext: <p>Nuestra trayectoria viene de la <b>industria pesada, la metalurgia y la manufactura</b>. Los grandes proyectos de energía, petróleo y gas comparten sus desafíos: equipos críticos, operación continua, alto consumo energético y exigencia de calidad.</p>,
+      energytext: <p>Nuestra trayectoria viene de la <b>industria pesada, la metalurgia y la manufactura</b>. Los grandes proyectos de energía, petróleo y gas comparten sus desafíos: equipos críticos, operación continua, alto consumo energético y exigencia de calidad. Así se aplican nuestras soluciones:</p>,
       operationtitle: "EN LA OPERACIÓN",
-      operationtext: "Plantas de procesamiento y compresión, estaciones de bombeo y parques de generación: disponibilidad de los equipos, consumo de energía y mantenimiento según el uso real.",
+      operationtext: "Plantas de tratamiento y compresión, estaciones de bombeo y generación: monitoreo remoto de los equipos, consumos de electricidad, gas y agua (CEnergy) y mantenimiento según las horas de uso reales de bombas, motores y compresores (ELT). Si se corta la conexión, los equipos guardan los datos y los envían cuando vuelve.",
       supplytitle: "EN LA CADENA DE PROVEEDORES",
-      supplytext: "Fabricantes de caños, válvulas, recipientes y equipos que necesitan producir más, cumplir plazos y demostrar calidad con datos.",
+      supplytext: "Fabricantes de caños, válvulas, recipientes y equipos: más producción con las mismas máquinas (OEEasy), calidad demostrada con datos y seguimiento de lotes (SPC), y trazabilidad de materiales y activos en almacenes (WMS).",
+
+      how: "Cómo funciona",
+      howtitle: "DEL EQUIPO AL TABLERO EN TRES PASOS",
+      steps: [
+        { icon: "Icono-OpenConnectivity.svg", title: "1. ADQUIRIR", text: "Capturamos los datos de los equipos en tiempo real con nuestros módulos 4i DOT y 4i DASH, o por conexión directa a los PLC existentes." },
+        { icon: "file-security-icon.svg", title: "2. PROCESAR", text: "La información viaja de forma segura a la nube, aun con una conexión a internet inestable. También puede procesarse en servidores locales." },
+        { icon: "analyze-data-and-oee-reports-icon.svg", title: "3. ANALIZAR", text: "Tableros, mímicos y reportes a medida, con alertas ante desvíos, disponibles desde cualquier navegador o celular." },
+      ],
+
+      solutions: "Soluciones",
+      solutionstitle: "UNA PLATAFORMA, CINCO SOLUCIONES",
+      products: [
+        {
+          logo: "oeeasy-logo-negative.png", name: "OEEasy", sub: "EFECTIVIDAD TOTAL DE LOS EQUIPOS",
+          items: [
+            "Calcula automáticamente el OEE según disponibilidad, rendimiento y calidad.",
+            "Registra motivos y tiempos de parada y detecta cuellos de botella.",
+            "Toma los datos del PLC o de sensores, sin carga manual.",
+          ],
+          doc: "/es/docs/Ficha_OEEasy.pdf",
+        },
+        {
+          logo: "cenergy-logo-negative.png", name: "CEnergy", sub: "GESTIÓN DE ENERGÍA",
+          items: [
+            "Supervisa en tiempo real electricidad, agua, gas y aire, entre otras fuentes.",
+            "Mide potencia eléctrica y caudales con instrumentos de salida 4-20 mA o 0-10 V.",
+            "Alertas ante desvíos y reportes de consumo por hora y por día.",
+          ],
+          doc: "/es/docs/Ficha_CEnergy.pdf",
+        },
+        {
+          logo: "elt-logo-negative.png", name: "ELT", sub: "MANTENIMIENTO PREVENTIVO",
+          items: [
+            "Sigue el ciclo de vida de cada máquina y de sus componentes críticos: motores, bombas, moldes.",
+            "Cuenta el tiempo de uso y emite una alerta al llegar al límite definido.",
+            "Reduce las paradas no planificadas.",
+          ],
+          doc: "/es/docs/Ficha_ELT.pdf",
+        },
+        {
+          logo: "spc-logo-negative.png", name: "SPC", sub: "CONTROL ESTADÍSTICO DE PROCESOS",
+          items: [
+            "Controla variables del proceso como temperatura, humedad o peso.",
+            "Límites configurables, gráficos de control y alertas cuando una variable sale de control.",
+            "Seguimiento de lotes y productos, con registro histórico.",
+          ],
+          doc: "/es/docs/Ficha_SPC.pdf",
+        },
+        {
+          logo: "wms-logo-negative.png", name: "WMS", sub: "ALMACENES Y ACTIVOS",
+          items: [
+            "Gestiona el inventario y los activos en tiempo real, en múltiples almacenes.",
+            "Detección por RFID y operaciones manuales con códigos QR o de barras.",
+            "Trazabilidad completa y conexión por API con sistemas externos.",
+          ],
+          doc: "/es/docs/Ficha_WMS.pdf",
+        },
+      ],
+      toolstitle: "HERRAMIENTAS DE LA PLATAFORMA",
+      toolssub: "REPORTES E INTEGRACIÓN A MEDIDA",
+      tools: [
+        "Dashboard Builder: paneles e informes propios, con integración con Power BI.",
+        "Mimic Builder: pantallas, mímicos y tableros compartidos vía web.",
+        "Logic Builder: scripts para detectar eventos personalizados.",
+        "Conexión con el ERP mediante API.",
+      ],
+      datasheet: "DESCARGAR FICHA",
+      catalog: "DESCARGAR CATÁLOGO",
+
+      fluxbeetitle: "FLUXBEE: FUERZA DE TRABAJO DIGITAL",
+      fluxbeetext: "Nuestra plataforma de agentes de inteligencia artificial, basada en una plataforma open source. Los agentes entienden una consulta, buscan la información, ejecutan tareas reales en los canales, sistemas y herramientas de la empresa, y registran cada interacción, las 24 horas. Se integran con ERP, CRM, Excel, Power BI y bases de datos.",
+      fluxbeelink: "CONOCER FLUXBEE",
+
+      hardware: "Hardware propio",
+      hardwaretitle: "CONEXIÓN A EQUIPOS NUEVOS Y EXISTENTES",
+      hardwaretext: <p>Si la máquina tiene PLC, tomamos la señal de ahí. Si no lo tiene, instalamos un módulo que cuenta y detecta las paradas. Conviven equipos nuevos y antiguos en el mismo tablero.</p>,
+      devices: [
+        {
+          image: "DataCollection-Dot.png", name: "4i DOT", sub: "UNIDAD DE ADQUISICIÓN INALÁMBRICA",
+          items: [
+            "8 entradas digitales de 24 VCC, 4 entradas analógicas (0-10 V y 0-20 mA) y 4 salidas digitales.",
+            "Red de malla inalámbrica de 2,4 GHz, función PLC programable y batería de resguardo.",
+          ],
+        },
+        {
+          image: "DataCollection-Dash.png", name: "4i DASH", sub: "GATEWAY IoT INALÁMBRICO",
+          items: [
+            "Recolecta los datos de hasta 5 DOT, los almacena y los reenvía a la nube sin perder información.",
+            "Versiones Wi-Fi, 4G y Ethernet. Gabinete IP64.",
+          ],
+        },
+        {
+          image: "DataCollection-Lac.png", name: "MicroLAC", sub: "AGENTE DE ADQUISICIÓN LOCAL",
+          items: [
+            "Aloja servidores OPC y agentes de PLC: Siemens, Allen Bradley, Modbus TCP/RTU y OPC UA.",
+            "Dos puertos Ethernet, RS485, Wi-Fi y 4G.",
+          ],
+        },
+      ],
+      hardwaredoc: "DESCARGAR FICHA DE HARDWARE",
+
+      results: "Resultados",
+      resultstitle: "MEJORAS MEDIDAS POR NUESTROS USUARIOS",
+      figures: [
+        { value: "+24%", text: "en la efectividad total de los equipos (OEE)" },
+        { value: "-16%", text: "en la cantidad de productos defectuosos" },
+        { value: "+10%", text: "en la capacidad de producción" },
+      ],
+      figuresnote: "Resultados de los usuarios de OEEasy luego de 3 a 4 meses de uso.",
+      cases: [
+        { sector: "ALIMENTOS Y BEBIDAS", name: "Aguas del Sur", text: "+60% de capacidad de producción y +34% de actividad total de los equipos.", doc: "/es/docs/Caso_Aguas_del_Sur.pdf" },
+        { sector: "BIOTECNOLOGÍA", name: "Biogénesis Bagó", text: "Pasó de medir por lote y por día a medir por unidad y por minuto, y redujo los tiempos de parada.", doc: "/es/docs/Caso_Biogenesis_Bago.pdf" },
+        { sector: "TEXTIL", name: "PTM", text: "+44% de OEE en la línea y 41% menos de demoras de máquina.", doc: "/es/docs/Caso_PTM.pdf" },
+        { sector: "MATERIALES DE CONSTRUCCIÓN", name: "Premecol", text: "+25% de producción y +12% de tiempo activo de máquina.", doc: "/es/docs/Caso_Premecol.pdf" },
+      ],
+      casedoc: "VER CASO",
+      clients: "ALGUNOS DE NUESTROS CLIENTES",
 
       experience: "Experiencia",
       experiencetitle: "INDUSTRIAS EN LAS QUE TRABAJAMOS",
       heavytitle: "INDUSTRIA PESADA Y METALES",
-      heavytext: "Más de 70 proyectos de AustralTek en acerías, líneas de terminación y sistemas de Nivel 2, en Argentina, Estados Unidos, México, Brasil, India y Europa.",
-      heavyrefs: "Referencias en Argentina: Ternium, Aluar, Acerbrag, Gonvarri y Ferrosider. En el exterior: Nucor, Steel Dynamics, SSAB, ArcelorMittal y Constellium, entre otros.",
+      heavytext: "La experiencia del equipo viene de la automatización y los sistemas de planta para la industria metalúrgica, en Argentina y en el exterior, junto a AustralTek, empresa del mismo grupo.",
       manufacturingtitle: "MANUFACTURA",
       manufacturingtext: "Con OEEasy medimos la eficiencia de líneas de producción de alimentos y bebidas, farmacéutica, química, automotriz, envases y materiales de construcción.",
       industries: [
@@ -65,22 +168,21 @@ export class RigiPage {
         { icon: "building-materials-industry-icon.svg", name: "Materiales de construcción" },
         { icon: "contrainer-and-packaging-icon.svg", name: "Envases y Contenedores" },
       ],
-      clients: "ALGUNOS DE NUESTROS CLIENTES",
 
       why: "Por qué 4i Platform",
       whytitle: "UN PROVEEDOR LOCAL CON TECNOLOGÍA PROBADA",
       reasons: [
         "Empresa argentina, con razón social Ampexa S.A.",
         "Tecnología propia: hardware, software y servicios en la nube.",
-        "Fácil de instalar, con datos disponibles desde el primer día.",
-        "Modalidad SaaS o instalación en sitio (on-premise).",
+        "Se conecta a lo que ya existe: PLC, instrumentos, sensores, ERP y Power BI.",
+        "Suscripción SaaS o licencia on-premise con procesamiento local, con o sin réplica en la nube.",
+        "Fácil de instalar, con acceso desde el navegador y el celular (Android e iOS).",
         "Retorno de la inversión en menos de 7 meses.",
       ],
 
       contact: "Contacto",
       contacttitle: "HABLEMOS DE SU PROYECTO",
       contacttext: "Coordinemos una reunión para conocer su operación y mostrarle cómo podemos sumar.",
-      brochure: "DESCARGAR PRESENTACIÓN",
       successstories: "VER CASOS DE ÉXITO",
     },
   };
@@ -116,6 +218,23 @@ export class RigiPage {
     "wega",
   ];
 
+  private renderList(items: string[]) {
+    return (
+      <ul class="rigi-list">
+        {items.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    );
+  }
+
+  private renderDownload(href: string, label: string, external = false) {
+    return (
+      <a class="rigi-link" target="_blank" rel={external ? "noreferrer" : undefined} href={href}>
+        <img src={`/assets/icons/SVG/${external ? "Icono-ArrowFront.svg" : "Icono-Download.svg"}`} alt="" />
+        <span>{label}</span>
+      </a>
+    );
+  }
+
   render() {
     const lang = this.dictionary[this.rigiLang] ? this.rigiLang : 'es';
     const t = this.dictionary[lang];
@@ -140,7 +259,6 @@ export class RigiPage {
             <div class="rigi-text">
               {t.whoweare1}
               {t.whoweare2}
-              {t.whoweare3}
             </div>
           </div>
         </section>
@@ -168,29 +286,6 @@ export class RigiPage {
           </div>
         </section>
 
-        <section class="rigi-section rigi-dotbg">
-          <div class="rigi-content">
-            <h5>{t.whatwedo}</h5>
-            <h4>{t.whatwedotitle}</h4>
-            <div class="rigi-cards">
-              {t.solutions.map((item) => (
-                <div class="rigi-card" key={item.title}>
-                  <img src={`/assets/icons/SVG/${item.icon}`} alt="" />
-                  <div class="rigi-card-title">{item.title}</div>
-                  <p>{item.text}</p>
-                </div>
-              ))}
-              <div class="rigi-card wide">
-                <img src="/assets/icons/SVG/innovative-technology-icon.svg" alt="" />
-                <div>
-                  <div class="rigi-card-title">{t.fluxbeetitle}</div>
-                  <p>{t.fluxbeetext}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section class="rigi-section rigi-graybg">
           <div class="rigi-content">
             <h5>{t.energy}</h5>
@@ -211,13 +306,106 @@ export class RigiPage {
 
         <section class="rigi-section rigi-dotbg">
           <div class="rigi-content">
+            <h5>{t.how}</h5>
+            <h4>{t.howtitle}</h4>
+            <div class="rigi-cards">
+              {t.steps.map((item) => (
+                <div class="rigi-card" key={item.title}>
+                  <img src={`/assets/icons/SVG/${item.icon}`} alt="" />
+                  <div class="rigi-card-title">{item.title}</div>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="rigi-section rigi-graybg">
+          <div class="rigi-content">
+            <h5>{t.solutions}</h5>
+            <h4>{t.solutionstitle}</h4>
+            <div class="rigi-cards">
+              {t.products.map((item) => (
+                <div class="rigi-card rigi-product" key={item.name}>
+                  <img class="rigi-product-logo" src={`/assets/Logos/${item.logo}`} alt={item.name} />
+                  <div class="rigi-card-title">{item.sub}</div>
+                  {this.renderList(item.items)}
+                  {this.renderDownload(item.doc, t.datasheet)}
+                </div>
+              ))}
+              <div class="rigi-card rigi-product">
+                <div class="rigi-product-name">{t.toolstitle}</div>
+                <div class="rigi-card-title">{t.toolssub}</div>
+                {this.renderList(t.tools)}
+                {this.renderDownload("/es/docs/Catalogo_4iPlatform_Soluciones.pdf", t.catalog)}
+              </div>
+              <div class="rigi-card wide">
+                <img src="/assets/icons/SVG/innovative-technology-icon.svg" alt="" />
+                <div>
+                  <div class="rigi-card-title">{t.fluxbeetitle}</div>
+                  <p>{t.fluxbeetext}</p>
+                  {this.renderDownload(this.fluxbeeUrl, t.fluxbeelink, true)}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="rigi-section rigi-dotbg">
+          <div class="rigi-content">
+            <h5>{t.hardware}</h5>
+            <h4>{t.hardwaretitle}</h4>
+            <div class="rigi-text">{t.hardwaretext}</div>
+            <div class="rigi-cards">
+              {t.devices.map((item) => (
+                <div class="rigi-card rigi-device" key={item.name}>
+                  <img class="rigi-device-image" loading="lazy" src={`/assets/${item.image}`} alt={item.name} />
+                  <div class="rigi-product-name">{item.name}</div>
+                  <div class="rigi-card-title">{item.sub}</div>
+                  {this.renderList(item.items)}
+                </div>
+              ))}
+            </div>
+            <div class="rigi-section-link">
+              {this.renderDownload("/es/docs/Flyer_DOT_DASH_MicroLAC_ES.pdf", t.hardwaredoc)}
+            </div>
+          </div>
+        </section>
+
+        <section class="rigi-section rigi-graybg">
+          <div class="rigi-content">
+            <h5>{t.results}</h5>
+            <h4>{t.resultstitle}</h4>
+            <div class="rigi-figures">
+              {t.figures.map((item) => (
+                <div class="rigi-figure" key={item.value}>
+                  <div class="rigi-figure-value">{item.value}</div>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+            <p class="rigi-note">{t.figuresnote}</p>
+            <div class="rigi-cases">
+              {t.cases.map((item) => (
+                <div class="rigi-card rigi-case" key={item.name}>
+                  <div class="rigi-case-sector">{item.sector}</div>
+                  <div class="rigi-product-name">{item.name}</div>
+                  <p>{item.text}</p>
+                  {this.renderDownload(item.doc, t.casedoc)}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="rigi-section rigi-dotbg">
+          <div class="rigi-content">
             <h5>{t.experience}</h5>
             <h4>{t.experiencetitle}</h4>
             <div class="rigi-columns">
               <div class="rigi-column">
                 <div class="rigi-column-title">{t.heavytitle}</div>
                 <p>{t.heavytext}</p>
-                <p class="rigi-refs">{t.heavyrefs}</p>
               </div>
               <div class="rigi-column">
                 <div class="rigi-column-title">{t.manufacturingtitle}</div>
@@ -278,8 +466,8 @@ export class RigiPage {
             </p>
             <div class="rigi-buttons">
               <a class="rigi-button orange" target="_blank" href={this.meetUrl}>{t.meeting}</a>
-              <a class="rigi-button" target="_blank" href="/es/docs/Flyer_4iPlatform.pdf">{t.brochure}</a>
-              <a class="rigi-button" target="_blank" rel="noreferrer" href="https://landing.4iplatform.com/casos-de-exito">{t.successstories}</a>
+              <a class="rigi-button" target="_blank" href="/es/docs/Catalogo_4iPlatform_Soluciones.pdf">{t.catalog}</a>
+              <a class="rigi-button" target="_blank" rel="noreferrer" href={this.successStoriesUrl}>{t.successstories}</a>
             </div>
           </div>
         </section>

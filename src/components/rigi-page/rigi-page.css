@@ -189,6 +189,144 @@ a.rigi-button.orange:hover {
   margin: .7rem 0 .5rem;
 }
 
+.rigi-graybg .rigi-card {
+  background: var(--unnamed-color-ffffff) 0% 0% no-repeat padding-box;
+}
+
+/* PRODUCT, DEVICE AND CASE CARDS */
+
+.rigi-card.rigi-product, .rigi-card.rigi-device, .rigi-card.rigi-case {
+  display: flex;
+  flex-flow: column;
+}
+
+.rigi-card img.rigi-product-logo {
+  width: auto;
+  height: 2.8vw;
+  align-self: flex-start;
+}
+
+.rigi-product-name {
+  font: var(--unnamed-font-style-normal) normal 900 1.7vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+}
+
+.rigi-card img.rigi-device-image {
+  width: auto;
+  max-width: 100%;
+  height: 12vw;
+  object-fit: contain;
+  align-self: center;
+  margin-bottom: 1rem;
+}
+
+.rigi-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.rigi-list li {
+  font: var(--unnamed-font-style-normal) normal 300 var(--text-font-size) var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-align: left;
+  position: relative;
+  padding-left: 1.1em;
+  margin-bottom: .5rem;
+}
+
+.rigi-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5em;
+  width: .45em;
+  height: .45em;
+  border-radius: 50%;
+  background: var(--unnamed-color-de7034);
+}
+
+a.rigi-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: .5rem;
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) 1.1vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-261942);
+  text-decoration: none;
+  transition: all .3s ease-out;
+}
+
+a.rigi-link:hover {
+  color: var(--unnamed-color-de7034);
+}
+
+.rigi-card a.rigi-link img, a.rigi-link img {
+  width: 2vw;
+  height: 2vw;
+  min-width: 22px;
+  min-height: 22px;
+  margin: 0 .6rem 0 0;
+}
+
+.rigi-section-link {
+  display: flex;
+  margin-top: 1.5rem;
+}
+
+/* RESULTS */
+
+.rigi-figures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--column-gap);
+  margin-top: 2rem;
+}
+
+.rigi-figure {
+  text-align: center;
+}
+
+.rigi-figure-value {
+  font: var(--unnamed-font-style-normal) normal 900 5vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-de7034);
+  line-height: 1.1;
+}
+
+.rigi-section .rigi-figure p {
+  font-weight: var(--unnamed-font-weight-medium);
+  text-align: center;
+}
+
+.rigi-section p.rigi-note {
+  text-align: center;
+  margin-top: 1rem;
+  opacity: .8;
+}
+
+.rigi-cases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--column-gap);
+  margin-top: 2.5rem;
+}
+
+.rigi-case-sector {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) .9vw var(--unnamed-font-family-rubik);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-de7034);
+  margin-bottom: .3rem;
+}
+
+.rigi-section .rigi-case p {
+  margin: .5rem 0 1rem;
+}
+
 /* TWO COLUMNS */
 
 .rigi-columns {
@@ -205,11 +343,6 @@ a.rigi-button.orange:hover {
 
 .rigi-column-title {
   margin-top: 0;
-}
-
-.rigi-section p.rigi-refs {
-  margin-top: .7rem;
-  font-weight: var(--unnamed-font-weight-medium);
 }
 
 /* INDUSTRIES */
@@ -401,6 +534,43 @@ a.rigi-button.orange:hover {
   .rigi-card-title, .rigi-column-title {
     font-size: 16px;
   }
+  .rigi-card img.rigi-product-logo {
+    height: 34px;
+  }
+  .rigi-product-name {
+    font-size: 19px;
+  }
+  .rigi-card img.rigi-device-image {
+    height: 36vw;
+  }
+  a.rigi-link {
+    font-size: 13px;
+  }
+  .rigi-figures {
+    grid-template-columns: 1fr;
+    row-gap: .8rem;
+    margin-top: 1.5rem;
+  }
+  .rigi-figure {
+    display: flex;
+    align-items: center;
+    text-align: left;
+  }
+  .rigi-figure-value {
+    font-size: 36px;
+    min-width: 118px;
+  }
+  .rigi-section .rigi-figure p, .rigi-section p.rigi-note {
+    text-align: left;
+  }
+  .rigi-cases {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+  }
+  .rigi-case-sector {
+    font-size: 11px;
+  }
   .rigi-columns {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -448,6 +618,27 @@ a.rigi-button.orange:hover {
   }
   .rigi-card-title, .rigi-column-title, .rigi-stat {
     font-size: 2.2vw;
+  }
+  .rigi-card img.rigi-product-logo {
+    height: 4.5vw;
+  }
+  .rigi-card img.rigi-device-image {
+    height: 20vw;
+  }
+  .rigi-product-name {
+    font-size: 2.6vw;
+  }
+  a.rigi-link {
+    font-size: 1.8vw;
+  }
+  .rigi-figure-value {
+    font-size: 6.5vw;
+  }
+  .rigi-cases {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rigi-case-sector {
+    font-size: 1.5vw;
   }
   .rigi-industries {
     grid-template-columns: repeat(2, 1fr);
